@@ -1,0 +1,412 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>形成因素 - 中国八大菜系</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    .content {
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #d23c3c;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: #d23c3c;
+      margin: 15px auto;
+    }
+
+    .content-text {
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .factor-section {
+      margin-bottom: 40px;
+      padding: 25px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .factor-section:hover {
+      transform: translateY(-5px);
+    }
+
+    .factor-title {
+      color: #d23c3c;
+      font-size: 20px;
+      margin: 0 0 15px;
+      border-left: 4px solid #d23c3c;
+      padding-left: 15px;
+    }
+
+    .image-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px 0;
+      gap: 20px;
+    }
+
+    .content-image {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .content-image:hover {
+      transform: scale(1.02);
+    }
+
+    .main-image {
+      max-width: 800px;
+      margin: 20px auto;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .two-images {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .two-images img {
+      flex: 1;
+      min-width: 300px;
+      max-width: 450px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .factor-list {
+      padding-left: 20px;
+      line-height: 1.8;
+    }
+
+    .factor-list li {
+      margin-bottom: 10px;
+      list-style-type: disc;
+    }
+
+    /* 新增样式 */
+    .climate-chart {
+      margin: 30px 0;
+      overflow-x: auto;
+    }
+
+    .climate-table {
+      width: 100%;
+      min-width: 768px;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    .climate-table th,
+    .climate-table td {
+      padding: 12px;
+      border: 1px solid #eee;
+    }
+
+    .climate-table th {
+      background-color: #f8f8f8;
+      color: #555;
+    }
+
+    .case-study {
+      background-color: #f9f5f0;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+    }
+
+    .case-title {
+      color: #d23c3c;
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .flavor-map {
+      margin: 40px 0;
+      text-align: center;
+    }
+
+    .flavor-map img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .interactive-factors {
+      margin: 40px 0;
+      padding: 25px;
+      background-color: #fff8f0;
+      border-radius: 8px;
+    }
+
+    .factor-tag {
+      display: inline-block;
+      background-color: white;
+      border: 1px solid #d23c3c;
+      color: #d23c3c;
+      padding: 8px 15px;
+      border-radius: 20px;
+      margin: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .factor-tag:hover {
+      background-color: #d23c3c;
+      color: white;
+    }
+
+    .tag-description {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: white;
+      border-radius: 8px;
+      min-height: 80px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html">鲁菜</a></li>
+        <li><a href="chuancai.html">川菜</a></li>
+        <li><a href="yuecai.html">粤菜</a></li>
+        <li><a href="sucai.html">苏菜</a></li>
+        <li><a href="zhecai.html">浙菜</a></li>
+        <li><a href="huicai.html">徽菜</a></li>
+        <li><a href="mincai.html">闽菜</a></li>
+        <li><a href="xiangcai.html">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html" class="current">形成因素</a></li>
+        <li><a href="jianjie.html">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      <img src="images/banner.jpg" alt="中国八大菜系横幅，展示各种精美菜肴">
+    </div>
+
+    <div class="main-a">
+      <h2 class="section-title">形成因素 (Forming Factors)</h2>
+
+      <div class="content-text">
+        菜系，又称"帮菜"，是指在选料、切配、烹饪等技艺方面，经长期演变而自成体系，具有鲜明的地方风味特色，并为社会所公认的中国饮食的菜肴流派。八大菜系的形成并非偶然，而是多种因素长期作用的结果，包括地理环境、气候条件、历史变迁、文化交流等。这些因素相互交织，共同塑造了中国饮食文化的多样性。
+      </div>
+
+      <img src="images/tu3.jpg" class="main-image" alt="菜系形成因素地图展示，标注了八大菜系的地理分布和影响因素">
+
+
+      <div class="interactive-factors">
+        <h3 class="factor-title">八大菜系形成的核心因素</h3>
+        <div class="factor-tags">
+          <span class="factor-tag" data-desc="地理环境决定了食材种类和获取方式，是菜系形成的物质基础。沿海地区以海鲜为主，内陆地区以畜禽和山珍为主。">地理环境</span>
+          <span class="factor-tag" data-desc="气候条件影响饮食习惯和味型偏好。潮湿地区偏爱辛辣，寒冷地区偏好浓郁口味，炎热地区则喜欢清淡饮食。">气候条件</span>
+          <span class="factor-tag" data-desc="历史事件如战争、迁都、移民等促进了饮食文化的传播与融合，使不同地区的烹饪技艺相互借鉴。">历史变迁</span>
+          <span class="factor-tag" data-desc="交通枢纽和商业活动促进了食材流通和烹饪技艺的交流，使菜系在保持特色的同时不断创新。">交通贸易</span>
+          <span class="factor-tag" data-desc="地方文化和生活习俗塑造了独特的烹饪理念和饮食礼仪，如鲁菜体现的儒家文化，粤菜反映的通商文化。">文化传统</span>
+          <span class="factor-tag" data-desc="宗教信仰影响食材选择和烹饪方式，如佛教对素食的影响，伊斯兰教对清真菜的影响。">宗教信仰</span>
+          <span class="factor-tag" data-desc="政治中心的饮食需求往往推动烹饪技艺的精进和创新，如明清宫廷菜对鲁菜发展的促进。">政治因素</span>
+        </div>
+        <div class="tag-description">
+          点击上方标签了解不同因素如何影响八大菜系的形成...
+        </div>
+      </div>
+
+      <div class="factor-section">
+        <h3 class="factor-title">地理环境与物产资源</h3>
+        <div class="content-text">
+          地理环境是菜系形成的基础，直接影响食材的种类和烹饪方式。中国地域辽阔，地形复杂，从沿海平原到内陆高原，从湿润南方到干旱北方，多样的地理环境造就了丰富的食材资源和独特的烹饪风格：
+        </div>
+        <ul class="factor-list">
+          <li>
+            <strong>沿海地区</strong>：如粤菜（广东）、闽菜（福建），拥有丰富的海洋资源，擅长海鲜烹饪，技法上多采用清蒸、白灼等保留原味的方式。广东珠江三角洲和福建沿海地区盛产鱼、虾、蟹、贝等海鲜，形成了"食在广州"的饮食文化。
+          </li>
+          <li><strong>内陆山区</strong>：如湘菜（湖南）、徽菜（安徽），以山珍野味为特色，善用熏、腊等技法延长食材保存时间。湖南多山地丘陵，盛产笋、菌、山鸡等；安徽黄山地区则有石耳、石鸡、竹笋等特色山珍。
+          </li>
+          <li>
+            <strong>平原地区</strong>：如鲁菜（山东）、苏菜（江苏），农产品丰富，擅长五谷杂粮与畜禽的搭配，注重汤品调制。山东半岛和江苏平原地区盛产小麦、玉米、猪肉、禽蛋等，为鲁菜的"九转大肠"、苏菜的"清炖狮子头"等名菜提供了优质原料。
+          </li>
+          <li><strong>盆地气候区</strong>：如川菜（四川），因气候潮湿，发展出以麻辣为主的味型，通过辛辣调料驱湿散寒。四川盆地盛产辣椒、花椒等调味作物，形成了"一菜一格，百菜百味"的独特风格。</li>
+        </ul>
+
+        <div class="two-images">
+          <img src="images/tu4.jpg" alt="沿海地区海鲜市场，展示各种新鲜海产">
+          <img src="images/tu5.jpg" alt="山区特色食材展示，包括竹笋、菌类和山野菜">
+        </div>
+      </div>
+
+      <div class="factor-section">
+        <h3 class="factor-title">气候条件与饮食偏好</h3>
+        <div class="content-text">
+          气候条件深刻影响着各地的饮食偏好和烹饪技法。不同气候区形成了适应本地环境的味型特色和烹饪方式：
+        </div>
+
+
+        <div class="climate-chart">
+          <table class="climate-table">
+            <tr>
+              <th>气候类型</th>
+              <th>代表菜系</th>
+              <th>味型特色</th>
+              <th>适应气候的烹饪特点</th>
+            </tr>
+            <tr>
+              <td>亚热带湿润气候</td>
+              <td>川菜、湘菜</td>
+              <td>麻辣、酸辣</td>
+              <td>多用辣椒、花椒等辛辣调料驱湿</td>
+            </tr>
+            <tr>
+              <td>温带季风气候</td>
+              <td>鲁菜、京菜</td>
+              <td>咸鲜、浓郁</td>
+              <td>注重汤汁浓郁，提供更多热量</td>
+            </tr>
+            <tr>
+              <td>亚热带海洋性气候</td>
+              <td>粤菜、闽菜</td>
+              <td>清鲜、嫩滑</td>
+              <td>多用清蒸、白灼，保持食材本味</td>
+            </tr>
+            <tr>
+              <td>亚热带季风气候</td>
+              <td>苏菜、浙菜</td>
+              <td>甜鲜、清淡</td>
+              <td>注重刀工和造型，口味偏甜</td>
+            </tr>
+            <tr>
+              <td>温带大陆性气候</td>
+              <td>徽菜</td>
+              <td>咸鲜、醇厚</td>
+              <td>善用山珍，多用炖、煨技法</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="case-study">
+          <h4 class="case-title">案例：川菜麻辣味型的气候适应</h4>
+          <p>
+            四川盆地气候潮湿，年降水量大，相对湿度高。长期生活在这种环境中，人体内容易积聚湿气。辣椒和花椒不仅能增添风味，更重要的是具有驱寒除湿的功效。辣椒性热，能促进血液循环；花椒性温，能散寒止痛。川菜的麻辣特色实际上是当地人民适应气候环境的智慧体现，经过长期实践形成的饮食文化结晶。
+          </p>
+        </div>
+      </div>
+
+      <div class="factor-section">
+        <h3 class="factor-title">历史变迁与人口迁徙</h3>
+        <div class="content-text">
+          历史事件和人口迁徙是菜系融合发展的重要推动力，每一次大规模的人口流动都带来饮食文化的交流与融合：
+        </div>
+        <ul class="factor-list">
+          <li>
+            <strong>西晋末年永嘉之乱</strong>：北方人口大量南迁，将中原烹饪技艺带入南方，与当地饮食文化结合，为苏菜、浙菜的形成奠定基础。南迁士族带来的"食不厌精"的饮食理念，与江南丰富的物产相结合，形成了精致细腻的饮食风格。
+          </li>
+          <li>
+            <strong>南宋定都临安（今杭州）</strong>：政治中心南移使北方饮食习俗与南方风味融合，促进了浙菜的发展。据《梦粱录》记载，当时临安的饮食店既有北方风味的"胡饼"，也有南方特色的"鱼羹"，南北风味相互借鉴。
+          </li>
+          <li>
+            <strong>明清时期湖广填四川</strong>：明末清初的战乱使四川人口锐减，朝廷组织湖广、江西等省移民迁入。移民带来的多元饮食文化与四川本地风味结合，形成了川菜"一菜一格"的特色。如现在川菜中的"宫保鸡丁"就融合了多地烹饪技法。
+          </li>
+          <li><strong>近代通商口岸开放</strong>：1840年鸦片战争后，广州、上海等城市成为通商口岸，西方饮食文化传入，粤菜吸收西式烹饪技法，形成独特的"广府菜"风格。如"焗"这种烹饪方法就受到西方烤菜的影响。
+          </li>
+        </ul>
+      </div>
+
+      <div class="factor-section">
+        <h3 class="factor-title">文化传统与饮食习惯</h3>
+        <div class="content-text">
+          不同地区的文化传统和生活习俗深刻影响菜系特色，形成了各具特色的饮食文化：
+        </div>
+        <ul class="factor-list">
+          <li>
+            <strong>儒家文化影响</strong>：鲁菜作为"北方菜代表"，注重礼仪和排场，菜品庄重典雅，与儒家"食不厌精，脍不厌细"的理念相符。鲁菜中的"满汉全席"就是儒家饮食礼仪的集中体现，菜式繁多，讲究上菜顺序和用餐礼仪。
+          </li>
+          <li><strong>商贾文化影响</strong>：徽菜因徽商而传播，讲究"一品锅"等大菜，适合多人共享，体现商业社交需求。徽商在全国各地经商，将家乡菜带到各地，同时吸收其他菜系优点，使徽菜在保持特色的同时不断创新。
+          </li>
+          <li>
+            <strong>民俗风情影响</strong>：湘菜中的腊味、闽菜中的鱼丸，均源于当地节庆习俗，成为菜系标志性菜品。湖南人有冬季腌腊的习俗，形成了独特的腊味制作工艺；福建沿海居民在春节有吃鱼丸的传统，象征团圆美满。
+          </li>
+          <li><strong>宗教信仰影响</strong>：佛教素食文化对苏菜、浙菜影响深远，形成了丰富的素斋菜品。苏州灵岩寺、杭州灵隐寺的素斋久负盛名，采用豆制品、菌类等原料模仿荤菜的味道和造型，达到"以素托荤"的境界。
+          </li>
+        </ul>
+      </div>
+
+
+      <div class="flavor-map">
+        <h3 class="factor-title">中国八大菜系风味分布</h3>
+        <img src="images/distribution.jpg" alt="中国八大菜系风味分布图，展示不同地区的味型特色" />
+        <p style="margin-top: 15px; color: #666;">八大菜系的风味特色与地域文化、气候条件密切相关，形成了"东甜西辣，南鲜北咸"的整体格局</p>
+      </div>
+
+      <div class="content-text">
+        除上述因素外，政治经济中心的变迁、交通条件的改善、科技的进步等也对菜系的形成和发展产生了重要影响。例如，明清时期北京作为都城，吸引了全国各地的厨师，促进了鲁菜与其他菜系的融合；近代铁路的修建使食材运输更加便捷，推动了菜系的传播。这些因素共同作用，使中国八大菜系在保持地方特色的同时不断交流融合，形成了博大精深的中国饮食文化。
+      </div>
+    </div>
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+  </div>
+
+  <script>
+    // 因素标签交互功能
+    const factorTags = document.querySelectorAll('.factor-tag');
+    const tagDescription = document.querySelector('.tag-description');
+
+    factorTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        // 显示标签对应的描述
+        tagDescription.textContent = tag.getAttribute('data-desc');
+
+        // 高亮当前选中的标签
+        factorTags.forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>

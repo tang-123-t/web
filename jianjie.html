@@ -1,0 +1,374 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>菜系简介 - 中国八大菜系</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    .cuisine-card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+    }
+
+    .cuisine-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .cuisine-img-container {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .cuisine-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .cuisine-card:hover .cuisine-img {
+      transform: scale(1.05);
+    }
+
+    .cuisine-content {
+      padding: 20px;
+    }
+
+    .cuisine-content h4 {
+      color: #d23c3c;
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .cuisine-content p {
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .cuisine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .intro-text {
+      background: #f9f5f0;
+      padding: 25px;
+      border-radius: 8px;
+      margin: 30px 0;
+      line-height: 1.8;
+      color: #444;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #d23c3c;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: #d23c3c;
+      margin: 15px auto;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .history-section {
+      background: #fff8f0;
+      padding: 30px;
+      border-radius: 8px;
+      margin: 40px 0;
+    }
+
+    .history-section h3 {
+      color: #d23c3c;
+      margin-top: 0;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin: 30px 0;
+    }
+
+    .feature-item {
+      flex-basis: 48%;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-item h4 {
+      color: #d23c3c;
+      margin-top: 0;
+    }
+
+    .cuisine-detail {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #777;
+    }
+
+    .cuisine-detail span {
+      font-weight: bold;
+      color: #d23c3c;
+    }
+
+    .signature-dishes {
+      margin-top: 15px;
+      font-style: italic;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html">鲁菜</a></li>
+        <li><a href="chuancai.html">川菜</a></li>
+        <li><a href="yuecai.html">粤菜</a></li>
+        <li><a href="sucai.html">苏菜</a></li>
+        <li><a href="zhecai.html">浙菜</a></li>
+        <li><a href="huicai.html">徽菜</a></li>
+        <li><a href="mincai.html">闽菜</a></li>
+        <li><a href="xiangcai.html">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html">形成因素</a></li>
+        <li><a href="jianjie.html" class="current">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      <img src="images/banner.jpg" class="banner-img" alt="中国八大菜系横幅，展示各种精美菜肴">
+    </div>
+
+    <div class="main-a">
+      <h2 class="section-title">菜系简介</h2>
+      <p class="intro-text">
+        中国传统餐饮文化历史悠久，菜肴在烹饪中有许多流派。在清代形成鲁、川、粤、苏四大菜系（根据徐珂所辑《清稗类钞》中的排序，下同），后来，闽、浙、湘、徽等地方菜也逐渐出名，于是形成了中国的"八大菜系"，即鲁菜、川菜、粤菜、江苏菜、闽菜、浙江菜、湘菜、徽菜。中国人发明了炒（爆、熘）、烧（焖、煨、烩、卤）、煎（溻、贴）、炸（烹）、煮（汆、炖、煲）、蒸、烤（腌、熏、风干）、凉拌、淋等烹饪方式。
+      </p>
+
+      <div class="history-section">
+        <h3>中国八大菜系的历史渊源</h3>
+        <p>中国八大菜系的形成经历了漫长的历史过程。早在春秋战国时期，各地饮食文化已有明显差异。唐宋时期，地方菜系开始形成雏形。到了明清时期，随着商品经济的发展和城市繁荣，地方菜系逐渐成熟定型。</p>
+        <p>清代是中国饮食文化发展的高峰期，各地菜系相互交流融合，形成了以鲁、川、粤、苏四大菜系为主的格局。民国时期，随着交通的发展和人口流动，闽、浙、湘、徽等地方菜系也逐渐在全国范围内产生影响，"八大菜系"的概念由此确立。
+        </p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <h4>烹饪技法</h4>
+          <p>中国八大菜系各具特色的烹饪技法体现了中华饮食文化的博大精深。从火候掌握到刀工技艺，从调味方法到装盘艺术，每个菜系都有其独到之处。</p>
+          <p>如川菜的"小炒"技法讲究火候瞬息万变，鲁菜的"爆炒"技法要求火力迅猛，淮扬菜的"刀工"技艺追求精细入微，粤菜的"清蒸"技法注重原汁原味。</p>
+        </div>
+        <div class="feature-item">
+          <h4>地域特色</h4>
+          <p>八大菜系的形成与各地地理环境、物产资源密切相关。北方菜系多使用面食和牛羊肉，南方菜系则以稻米和水产为主。</p>
+          <p>沿海地区的菜系擅长海鲜烹饪，如粤菜、闽菜；内陆地区的菜系则善于利用山珍野味，如川菜、湘菜。这种地域特色使得中国饮食文化呈现出丰富多彩的面貌。</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">八大菜系详细介绍</h2>
+
+      <div class="cuisine-grid">
+        <!-- 川菜 -->
+        <div class="cuisine-card">
+          <div class="cuisine-img-container">
+            <img src="images/js/tu11.jpg" class="cuisine-img" alt="川菜代表菜品">
+          </div>
+          <div class="cuisine-content">
+            <h4>川菜</h4>
+            <p>起源于四川地区，以麻辣著称，讲究"一菜一格，百菜百味"。川菜善用花椒、辣椒等调料，创造出鱼香、麻辣、怪味等多种复合味型。其发展与四川盆地潮湿气候密切相关，辛辣调料有助于驱湿散寒。</p>
+            <div class="cuisine-detail">
+              <p><span>代表地区：</span>成都、重庆</p>
+              <p><span>特点：</span>麻辣鲜香，味型丰富</p>
+            </div>
+            <div class="signature-dishes">
+              代表菜品：麻婆豆腐、水煮鱼、宫保鸡丁、夫妻肺片、回锅肉
+            </div>
+          </div>
+        </div>
+
+        <!-- 鲁菜 -->
+        <div class="cuisine-card">
+          <div class="cuisine-img-container">
+            <img src="images/js/tu22.jpg" class="cuisine-img" alt="鲁菜代表菜品">
+          </div>
+          <div class="cuisine-content">
+            <h4>鲁菜</h4>
+            <p>又称山东菜，是中国八大菜系中历史最悠久、技法最丰富的菜系之一。作为北方菜的代表，鲁菜善用葱姜提味，注重清汤和奶汤的调制，擅长爆、炒、烧等技法，曾长期是宫廷菜的主流。</p>
+            <div class="cuisine-detail">
+              <p><span>代表地区：</span>济南、胶东、孔府</p>
+              <p><span>特点：</span>清香鲜嫩，咸鲜为主</p>
+            </div>
+            <div class="signature-dishes">
+              代表菜品：葱烧海参、九转大肠、糖醋鲤鱼、德州扒鸡、油焖大虾
+            </div>
+          </div>
+        </div>
+
+        <!-- 粤菜 -->
+        <div class="cuisine-card">
+          <div class="cuisine-img-container">
+            <img src="images/js/tu33.jpg" class="cuisine-img" alt="粤菜代表菜品">
+          </div>
+          <div class="cuisine-content">
+            <h4>粤菜</h4>
+            <p>即广东菜，由广州菜、潮州菜、东江菜组成。以选料广博、新鲜著称，"食在广州"的美誉流传已久。技法上擅长蒸、炒、炖，注重原汁原味，口味清鲜爽嫩，随季节变化而调整。</p>
+            <div class="cuisine-detail">
+              <p><span>代表地区：</span>广州、潮州、汕头</p>
+              <p><span>特点：</span>清鲜爽嫩，选料精细</p>
+            </div>
+            <div class="signature-dishes">
+              代表菜品：烤乳猪、白切鸡、烧鹅、清蒸石斑鱼、老火靓汤
+            </div>
+          </div>
+        </div>
+
+        <!-- 苏菜 -->
+        <div class="cuisine-card">
+          <div class="cuisine-img-container">
+            <img src="images/js/tu44.jpg" class="cuisine-img" alt="苏菜代表菜品">
+          </div>
+          <div class="cuisine-content">
+            <h4>苏菜</h4>
+            <p>又称淮扬菜，以扬州、淮安为中心，涵盖南京、苏州等地风味。素以刀工精细、造型美观、口味清鲜平和著称，擅长炖、焖、煨等技法，注重汤品调制，是国宴常用菜系。</p>
+            <div class="cuisine-detail">
+              <p><span>代表地区：</span>扬州、淮安、苏州</p>
+              <p><span>特点：</span>清鲜平和，刀工精细</p>
+            </div>
+            <div class="signature-dishes">
+              代表菜品：松鼠鳜鱼、扬州炒饭、清炖狮子头、盐水鸭、大煮干丝
+            </div>
+          </div>
+        </div>
+
+        <!-- 闽菜 -->
+        <div class="cuisine-card">
+          <div class="cuisine-img-container">
+            <img src="images/js/tu66.jpg" class="cuisine-img" alt="闽菜代表菜品">
+          </div>
+          <div class="cuisine-content">
+            <h4>闽菜</h4>
+            <p>福建菜系以福州、厦门、泉州为代表，地处沿海，海鲜资源丰富。技法上擅长红糟调味、煨制和制汤，口味清鲜，偏酸甜，著名的"佛跳墙"便是闽菜技艺的巅峰之作。</p>
+            <div class="cuisine-detail">
+              <p><span>代表地区：</span>福州、厦门、泉州</p>
+              <p><span>特点：</span>清鲜酸甜，汤菜考究</p>
+            </div>
+            <div class="signature-dishes">
+              代表菜品：佛跳墙、荔枝肉、红糟肉、海蛎煎、沙茶面
+            </div>
+          </div>
+        </div>
+
+        <!-- 浙菜 -->
+        <div class="cuisine-card">
+          <div class="cuisine-img-container">
+            <img src="images/js/tu55.jpg" class="cuisine-img" alt="浙菜代表菜品">
+          </div>
+          <div class="cuisine-content">
+            <h4>浙菜</h4>
+            <p>浙江菜系由杭州、宁波、绍兴等地方风味组成，素有"南料北烹"之称。食材多取自江南水乡，注重鲜活，口味清鲜爽脆，擅长爆、炒、烩等技法，造型精致典雅。</p>
+            <div class="cuisine-detail">
+              <p><span>代表地区：</span>杭州、宁波、绍兴</p>
+              <p><span>特点：</span>清鲜爽脆，注重本味</p>
+            </div>
+            <div class="signature-dishes">
+              代表菜品：西湖醋鱼、东坡肉、龙井虾仁、叫花鸡、干炸响铃
+            </div>
+          </div>
+        </div>
+
+        <!-- 湘菜 -->
+        <div class="cuisine-card">
+          <div class="cuisine-img-container">
+            <img src="images/js/tu77.jpg" class="cuisine-img" alt="湘菜代表菜品">
+          </div>
+          <div class="cuisine-content">
+            <h4>湘菜</h4>
+            <p>湖南菜系以长沙、衡阳、湘潭为中心，以香辣著称，与川菜的麻辣不同，湘菜更侧重干辣、酸辣。擅长熏、腊技法，食材多取自本地山野，口味浓郁醇厚，具有浓厚的乡土气息。</p>
+            <div class="cuisine-detail">
+              <p><span>代表地区：</span>长沙、衡阳、湘潭</p>
+              <p><span>特点：</span>香辣浓郁，油重色浓</p>
+            </div>
+            <div class="signature-dishes">
+              代表菜品：剁椒鱼头、腊味合蒸、毛氏红烧肉、口味虾、臭豆腐
+            </div>
+          </div>
+        </div>
+
+        <!-- 徽菜 -->
+        <div class="cuisine-card">
+          <div class="cuisine-img-container">
+            <img src="images/js/tu88.jpg" class="cuisine-img" alt="徽菜代表菜品">
+          </div>
+          <div class="cuisine-content">
+            <h4>徽菜</h4>
+            <p>安徽菜系以烹制山珍野味见长，讲究"重油、重色、重火功"。徽菜擅长烧、炖、蒸等技法，注重原汁原味，其发展与徽州商人的饮食需求密切相关，具有浓郁的乡土风味。</p>
+            <div class="cuisine-detail">
+              <p><span>代表地区：</span>徽州、安庆</p>
+              <p><span>特点：</span>火功精湛，原汁原味</p>
+            </div>
+            <div class="signature-dishes">
+              代表菜品：臭鳜鱼、毛豆腐、胡适一品锅、黄山炖鸽、问政山笋
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-section">
+        <h3>中国饮食文化的特点</h3>
+        <!-- <p>中国饮食文化源远流长，具有以下显著特点：</p> -->
+        <ul>
+          <li><strong>地域差异明显：</strong>由于中国幅员辽阔，各地自然条件、物产资源和饮食习惯差异很大，形成了各具特色的地方菜系。</li>
+          <li><strong>讲究色香味形：</strong>中国菜不仅注重味道，还讲究色泽搭配、香气扑鼻和造型美观，追求全方位的感官享受。</li>
+          <li><strong>注重养生保健：</strong>中国传统饮食讲究"医食同源"，许多食材既可作为食物，又可入药，具有调理身体的功效。</li>
+          <li><strong>礼仪文化丰富：</strong>中国饮食文化包含丰富的礼仪规范，如座次安排、敬酒礼仪等，体现了中华民族的传统美德。</li>
+          <li><strong>烹饪技法多样：</strong>中国烹饪技法丰富多样，从火候掌握到刀工技艺，形成了完整的烹饪理论体系。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+  </div>
+</body>
+
+</html>

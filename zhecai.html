@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>中国八大菜系 - 浙菜</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1280px;
+      /* 保持最大宽度限制 */
+      margin: 0 auto;
+      /* 关键：左右自动外边距实现居中 */
+      background: #FFF;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+
+    /* 横幅样式 */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .banner-text h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .banner-text p {
+      font-size: 18px;
+    }
+
+    /* 内容区域样式 */
+    .content {
+      padding: 30px;
+    }
+
+    .content h2 {
+      color: #d14334;
+      font-size: 24px;
+      margin-bottom: 10px;
+      border-left: 4px solid #d14334;
+      padding-left: 10px;
+    }
+
+    .content h3 {
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: normal;
+      text-align: justify;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #eee;
+      margin: 20px 0;
+    }
+
+    .clearit {
+      clear: both;
+    }
+
+    /* 图片样式 */
+    .intro-img {
+      margin: 10px 20px 20px 0;
+      max-width: 35%;
+      height: auto;
+      float: left;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 菜品展示样式 */
+    .dish-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .dish-card {
+      width: 48%;
+      margin-bottom: 30px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .dish-info {
+      padding: 15px;
+    }
+
+    .dish-info h3 {
+      color: #d14334;
+      margin-top: 0;
+      font-size: 18px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    /* 特色展示样式 */
+    .features {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      width: 32%;
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .feature-card h3 {
+      color: #d14334;
+      margin: 15px 0;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: #d14334;
+    }
+
+    /* 分支菜系样式 */
+    .branch-cuisine {
+      margin-top: 40px;
+    }
+
+    .branch-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .branch-card {
+      width: 23%;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .branch-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* 烹饪技巧样式 */
+    .techniques {
+      margin-top: 40px;
+    }
+
+    .technique-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .technique-item {
+      width: 48%;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .technique-item h4 {
+      color: #d14334;
+      margin-bottom: 10px;
+    }
+
+    /* 页脚样式 */
+    .foot {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 14px;
+      background: #f9f9f9;
+    }
+
+    .foot a {
+      color: #d14334;
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+
+
+      .banner {
+        height: 250px;
+      }
+
+      .banner-text {
+        left: 20px;
+        bottom: 15px;
+      }
+
+      .banner-text h1 {
+        font-size: 24px;
+      }
+
+      .banner-text p {
+        font-size: 14px;
+      }
+
+      .intro-img {
+        max-width: 100%;
+        float: none;
+        margin: 0 0 20px 0;
+      }
+
+      .dish-card {
+        width: 100%;
+      }
+
+      .features {
+        flex-direction: column;
+      }
+
+      .feature-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .branch-card {
+        width: 48%;
+      }
+
+      .technique-item {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .branch-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html">鲁菜</a></li>
+        <li><a href="chuancai.html">川菜</a></li>
+        <li><a href="yuecai.html">粤菜</a></li>
+        <li><a href="sucai.html">苏菜</a></li>
+        <li><a href="zhecai.html" class="current">浙菜</a></li>
+        <li><a href="huicai.html">徽菜</a></li>
+        <li><a href="mincai.html">闽菜</a></li>
+        <li><a href="xiangcai.html">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html">形成因素</a></li>
+        <li><a href="jianjie.html">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      <img src="images/zhecai1.jpg" alt="浙菜横幅">
+      <div class="banner-text">
+        <h1>浙菜 - 鲜美滑嫩，清爽不腻</h1>
+        <p>中国八大菜系之一，以鲜美、清淡著称，讲究时令食材</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>--浙菜介绍--[ZHEJIANG CUISINE]</h2>
+      <hr>
+      <img src="images/zhecai2.jpg" class="intro-img" alt="浙菜介绍图">
+
+      <h3>
+浙菜，又称浙江菜，作为中国八大菜系之一，起源于素有"鱼米之乡"美誉的浙江省。浙菜以其鲜美滑嫩、清爽不腻的独特风味而闻名于世，特别注重食材的新鲜度和时令性，强调保持原料的本真滋味，追求色、香、味、形、器的完美统一，体现了江南饮食文化中"食不厌精，脍不厌细"的烹饪理念。
+
+<br><br>
+
+
+浙菜在选料上极为考究，烹饪过程精细入微，特别强调突出食材的本味。其口味以清鲜淡雅见长，善于通过"鲜咸合一"的调味手法来凸显食材的天然鲜美。在烹饪技法上，浙菜擅长炒、炸、烩、熘、蒸、烧等多种技法，对火候的掌控尤为精到，要求做到"嫩而不生，熟而不老"，充分展现食材的最佳口感。
+
+<br><br>
+
+
+浙菜体系主要由杭州菜、宁波菜、绍兴菜、温州菜四大地方风味构成，各具特色。杭州菜以制作精细、清鲜爽脆著称，讲究刀工和造型；宁波菜突出咸鲜合一，擅长烹制各类海鲜；绍兴菜注重香酥绵糯，强调原汤原汁，富有乡土气息；温州菜则以清淡鲜美见长，讲究轻油轻芡，突出食材本味。这四大风味相互交融，共同构筑了浙菜丰富多彩的饮食文化版图。
+
+<br><br>
+
+
+浙菜的形成和发展与浙江独特的地理环境和深厚的历史文化底蕴密不可分。浙江地处中国东南沿海，气候温和湿润，物产丰饶，既有山珍野味，又有江河湖海之鲜，这为浙菜的发展提供了得天独厚的物质基础。在历史上，浙菜深受南宋宫廷饮食文化的影响，经过历代厨师的不断创新和完善，逐渐形成了精致典雅、清新自然的风格特点，成为江南饮食文化的杰出代表。
+
+<br><br>
+
+
+值得一提的是，浙菜在保持传统特色的同时，也在不断创新发展中。如今，浙菜不仅在国内广受欢迎，更以其独特的魅力走向世界，成为展示中国饮食文化的重要窗口。从西湖醋鱼的酸甜适口，到东坡肉的酥而不腻，每一道经典浙菜都蕴含着深厚的文化底蕴和精湛的烹饪技艺。
+
+
+       </h3>
+      <div class="clearit"></div>
+
+      <h2>--经典菜品--[CLASSIC DISHES]</h2>
+      <hr>
+
+      <div class="dish-container">
+        <div class="dish-card">
+          <img src="images/xihucuyu.jpg" alt="西湖醋鱼">
+          <div class="dish-info">
+            <h3>西湖醋鱼</h3>
+            <p>杭州传统名菜，选用西湖草鱼，烹制时火候要求极为严格，仅能三四分钟。鱼肉鲜嫩，带有蟹味，酸甜适口，是浙菜的代表作之一。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/dongporpou.jpg" alt="东坡肉">
+          <div class="dish-info">
+            <h3>东坡肉</h3>
+            <p>浙菜传统名品，相传为北宋文人苏东坡所创。选用五花肉，加酱油、绍酒等调料慢火焖制而成，色泽红亮，味醇汁浓，酥烂而形不碎。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/longjingxiaren.jpg" alt="龙井虾仁">
+          <div class="dish-info">
+            <h3>龙井虾仁</h3>
+            <p>杭州特色名菜，选用鲜活大河虾，配以清明节前后的龙井新茶烹制而成。虾仁玉白鲜嫩，茶叶碧绿清香，色泽雅丽，滋味独特。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/ganzhaxiangling.jpg" alt="干炸响铃">
+          <div class="dish-info">
+            <h3>干炸响铃</h3>
+            <p>杭州传统名菜，选用杭州地区特产的豆腐皮，卷入精细肉末，切成寸段，油炸而成。色泽黄亮，鲜香味美，脆如响铃，故名。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>--浙菜特色--[CUISINE FEATURES]</h2>
+      <hr>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🍃</div>
+          <h3>鲜美清淡</h3>
+          <p>浙菜注重食材本味，口味清淡鲜美，讲究"鲜咸合一"，突出食材的天然鲜美，不过度调味。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🐟</div>
+          <h3>讲究时令</h3>
+          <p>浙菜注重时令食材，讲究"不时不食"，根据季节变化选择最佳食材，保证菜品的新鲜和美味。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔪</div>
+          <h3>制作精巧</h3>
+          <p>浙菜制作精细，刀工讲究，注重菜品形态美观，追求色、香、味、形的和谐统一。</p>
+        </div>
+      </div>
+
+      <div class="branch-cuisine">
+        <h2>--浙菜分支--[BRANCHES OF ZHEJIANG CUISINE]</h2>
+        <hr>
+
+        <div class="branch-container">
+          <div class="branch-card">
+            <img src="images/hangzhoucai.jpg" alt="杭州菜">
+            <h3>杭州菜</h3>
+            <p>以杭州为中心，制作精细，清鲜爽脆，淡雅宜人</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/ningbocai.jpg" alt="宁波菜">
+            <h3>宁波菜</h3>
+            <p>以宁波为中心，咸鲜合一，以烹制海鲜见长</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/shaoxingcai.jpg" alt="绍兴菜">
+            <h3>绍兴菜</h3>
+            <p>以绍兴为中心，香酥绵糯，讲究原汤原汁</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/wenzhoucai.jpg" alt="温州菜">
+            <h3>温州菜</h3>
+            <p>以温州为中心，清淡鲜美，讲究轻油轻芡</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="techniques">
+        <h2>--烹饪技巧--[COOKING TECHNIQUES]</h2>
+        <hr>
+
+        <div class="technique-list">
+          <div class="technique-item">
+            <h4>炒</h4>
+            <p>浙菜中常用的烹饪技法，讲究火候，要求快速翻炒，保持食材的鲜嫩和营养。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>蒸</h4>
+            <p>浙菜擅长蒸制技法，能最大程度保留食材的原汁原味，尤其适合海鲜类食材。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>烩</h4>
+            <p>将多种食材一起烹制，使各种味道相互融合，形成丰富的口感层次。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>烧</h4>
+            <p>浙菜中的烧制技法讲究火候的掌握，使食材入味而不失其形。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr style="margin: 0 30px; border-color: #f0f0f0;">
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+  </div>
+</body>
+
+</html>

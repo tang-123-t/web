@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>中国八大菜系 - 湘菜</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1280px;
+      /* 保持最大宽度限制 */
+      margin: 0 auto;
+      /* 关键：左右自动外边距实现居中 */
+      background: #FFF;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    /* 导航栏样式 */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #fff;
+      border-bottom: 1px solid #eee;
+    }
+
+    .nav img {
+      height: 60px;
+    }
+
+    .nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav ul li {
+      margin-left: 20px;
+    }
+
+    .nav ul li a {
+      text-decoration: none;
+      color: #d14334;
+      font-weight: bold;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .nav ul li a:hover,
+    .nav ul li a.current {
+      color: #a22c22;
+      border-bottom: 2px solid #a22c22;
+    }
+
+    /* 横幅样式 */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .banner-text h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .banner-text p {
+      font-size: 18px;
+    }
+
+    /* 内容区域样式 */
+    .content {
+      padding: 30px;
+    }
+
+    .content h2 {
+      color: #d14334;
+      font-size: 24px;
+      margin-bottom: 10px;
+      border-left: 4px solid #d14334;
+      padding-left: 10px;
+    }
+
+    .content h3 {
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: normal;
+      text-align: justify;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #eee;
+      margin: 20px 0;
+    }
+
+    .clearit {
+      clear: both;
+    }
+
+    /* 图片样式 */
+    .intro-img {
+      margin: 10px 20px 20px 0;
+      max-width: 35%;
+      height: auto;
+      float: left;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 菜品展示样式 */
+    .dish-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .dish-card {
+      width: 48%;
+      margin-bottom: 30px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .dish-info {
+      padding: 15px;
+    }
+
+    .dish-info h3 {
+      color: #d14334;
+      margin-top: 0;
+      font-size: 18px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    /* 特色展示样式 */
+    .features {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      width: 32%;
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .feature-card h3 {
+      color: #d14334;
+      margin: 15px 0;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: #d14334;
+    }
+
+    /* 分支菜系样式 */
+    .branch-cuisine {
+      margin-top: 40px;
+    }
+
+    .branch-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .branch-card {
+      width: 23%;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .branch-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* 烹饪技巧样式 */
+    .techniques {
+      margin-top: 40px;
+    }
+
+    .technique-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .technique-item {
+      width: 48%;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .technique-item h4 {
+      color: #d14334;
+      margin-bottom: 10px;
+    }
+
+    /* 特色调味品样式 */
+    .seasonings {
+      margin-top: 40px;
+    }
+
+    .seasoning-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .seasoning-item {
+      width: 23%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .seasoning-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* 页脚样式 */
+    .foot {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 14px;
+      background: #f9f9f9;
+    }
+
+    .foot a {
+      color: #d14334;
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .nav {
+        flex-direction: column;
+      }
+
+      .nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav ul li {
+        margin: 5px 10px;
+      }
+
+      .banner {
+        height: 250px;
+      }
+
+      .banner-text {
+        left: 20px;
+        bottom: 15px;
+      }
+
+      .banner-text h1 {
+        font-size: 24px;
+      }
+
+      .banner-text p {
+        font-size: 14px;
+      }
+
+      .intro-img {
+        max-width: 100%;
+        float: none;
+        margin: 0 0 20px 0;
+      }
+
+      .dish-card {
+        width: 100%;
+      }
+
+      .features {
+        flex-direction: column;
+      }
+
+      .feature-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .branch-card,
+      .seasoning-item {
+        width: 48%;
+      }
+
+      .technique-item {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .branch-card,
+      .seasoning-item {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html">鲁菜</a></li>
+        <li><a href="chuancai.html">川菜</a></li>
+        <li><a href="yuecai.html">粤菜</a></li>
+        <li><a href="sucai.html">苏菜</a></li>
+        <li><a href="zhecai.html">浙菜</a></li>
+        <li><a href="huicai.html">徽菜</a></li>
+        <li><a href="mincai.html">闽菜</a></li>
+        <li><a href="xiangcai.html" class="current">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html">形成因素</a></li>
+        <li><a href="jianjie.html">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      <img src="images/xiangcai1.jpg" alt="湘菜横幅">
+      <div class="banner-text">
+        <h1>湘菜 - 香辣酸咸，油重色浓</h1>
+        <p>中国八大菜系之一，以香辣著称，口味多变，讲究实惠</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>--湘菜介绍--[HUNAN CUISINE]</h2>
+      <hr>
+      <img src="images/xiangcai2.jpg" class="intro-img" alt="湘菜介绍图">
+
+      <h3>
+        湘菜，又称湖南菜，是中国八大菜系中极具特色的重要组成部分，发源于"鱼米之乡"湖南省。湘菜以其鲜明的香辣酸咸、油重色浓风味而享誉中外，在烹饪中特别讲究原料的入味与口味的层次变化，尤其擅长运用辣椒、豆豉等特色调味品，形成了独具一格的地方菜系。
+<br></br>
+
+
+
+湘菜在选料上广泛而讲究，制作工艺精细考究，口味丰富多变，菜品品种繁多。在烹饪过程中，湘菜特别注重调味技艺，除了善用辣椒、豆豉、葱姜蒜等基础调味品外，还独创了剁椒、泡椒等多种辣椒制品的运用方法。其调味遵循"酸而不酷，辣而不烈，肥而不腻，咸而不涩"的黄金法则，使得每一道菜肴都能呈现出层次分明、回味悠长的独特风味。
+<br></br>
+
+
+
+湘菜体系主要由湘江流域菜、洞庭湖区菜和湘西山区菜三大地方风味构成。湘江流域菜以长沙、衡阳、湘潭为中心，是湘菜的主流代表，以其香鲜酸辣、浓郁爽口的特色著称；洞庭湖区菜以常德、岳阳、益阳为中心，擅长烹制各类水产河鲜，讲究原汁原味；湘西山区菜则以吉首、怀化、张家界为中心，以制作山珍野味见长，口味偏重咸香酸辣。这三大风味各具特色，共同构筑了湘菜丰富多彩的味觉版图。
+<br></br>
+
+
+
+湘菜的形成和发展与湖南独特的地理环境和深厚的历史文化底蕴密不可分。湖南地处长江中游，气候湿润多雨，当地人以辛辣食物祛湿驱寒，这一饮食习俗相沿成习。加之湖南物产丰饶，素有"湖广熟，天下足"之美誉，这为湘菜的发展提供了得天独厚的物质条件。在历史上，湘菜深受楚文化"敢为人先、兼收并蓄"精神的影响，形成了豪放中见精细、热烈中显韵味的独特饮食风格。值得一提的是，湘菜在发展过程中还吸收了周边菜系的优点，经过历代厨师的不断创新，最终形成了今天这样体系完整、特色鲜明的菜系。
+      </h3>
+      <div class="clearit"></div>
+
+      <h2>--经典菜品--[CLASSIC DISHES]</h2>
+      <hr>
+
+      <div class="dish-container">
+        <div class="dish-card">
+          <!-- 剁椒鱼头图片 -->
+          <img src="images/duojioayutou.jpg" alt="剁椒鱼头">
+          <div class="dish-info">
+            <h3>剁椒鱼头</h3>
+            <p>湘菜经典代表，选用新鲜大鱼头，配以特制剁椒蒸制而成。鱼肉鲜嫩，剁椒香辣，汤汁浓郁，是湘菜中最为著名的菜品之一。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <!-- 毛氏红烧肉图片 -->
+          <img src="images/maoshihongshaorou.jpg" alt="毛氏红烧肉">
+          <div class="dish-info">
+            <h3>毛氏红烧肉</h3>
+            <p>湘菜传统名品，相传为毛泽东主席喜爱的菜品。选用五花肉，配以豆豉、辣椒等调料烧制而成，色泽红亮，肥而不腻，香辣可口。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <!-- 口味虾图片 - 使用Pixabay链接 -->
+          <img src="images/kouweixia.jpg" alt="口味虾">
+          <div class="dish-info">
+            <h3>口味虾</h3>
+            <p>湖南特色菜，选用新鲜小龙虾，配以多种香料和辣椒烹制而成。虾肉鲜嫩，香辣味浓，是湖南夏季最受欢迎的美食之一。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <!-- 腊味合蒸图片 -->
+          <img src="images/laweihezheng.jpg" alt="腊味合蒸">
+          <div class="dish-info">
+            <h3>腊味合蒸</h3>
+            <p>湘菜传统名菜，将腊肉、腊鱼、腊鸡等多种腊味一同蒸制而成。腊香浓郁，咸鲜适口，是湖南人过年过节必备的菜品。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>--湘菜特色--[CUISINE FEATURES]</h2>
+      <hr>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🌶️</div>
+          <h3>香辣酸咸</h3>
+          <p>湘菜以香辣著称，讲究"酸而不酷，辣而不烈"，口味多变，油重色浓，注重原料入味。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🍖</div>
+          <h3>油重色浓</h3>
+          <p>湘菜讲究油重色浓，注重菜品的色泽和口感，讲究"色香味形"俱佳，尤其擅长使用酱油调色。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3>讲究实惠</h3>
+          <p>湘菜注重实惠，量大味足，讲究"一菜一格，百菜百味"，菜品丰富多样，适合大众口味。</p>
+        </div>
+      </div>
+
+      <div class="branch-cuisine">
+        <h2>--湘菜分支--[BRANCHES OF HUNAN CUISINE]</h2>
+        <hr>
+
+        <div class="branch-container">
+          <div class="branch-card">
+            <!-- 湘江流域菜图片 -->
+            <img src="images/xiangjiangliuyucai.jpg" alt="湘江流域菜">
+            <h3>湘江流域菜</h3>
+            <p>以长沙、衡阳、湘潭为中心，是湘菜的主流，口味香辣，讲究色香味形</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/dongtinghuqucai.jpg" alt="洞庭湖区菜">
+            <h3>洞庭湖区菜</h3>
+            <p>以常德、岳阳、益阳为中心，擅长烹制水产品，口味鲜辣</p>
+          </div>
+
+          <div class="branch-card">
+            <!-- 湘西山区菜图片 -->
+            <img src="images/xiangxishanqucai.jpg" alt="湘西山区菜">
+            <h3>湘西山区菜</h3>
+            <p>以吉首、怀化、张家界为中心，擅长制作山珍野味，口味浓郁</p>
+          </div>
+
+          <div class="branch-card">
+            <!-- 湘南菜图片 -->
+            <img src="images/xiangnancai.jpg" alt="湘南菜">
+            <h3>湘南菜</h3>
+            <p>以郴州、永州为中心，口味偏咸辣，擅长使用豆豉等调味品</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="seasonings">
+        <h2>--特色调味品--[SPECIAL SEASONINGS]</h2>
+        <hr>
+
+        <div class="seasoning-list">
+          <div class="seasoning-item">
+            <!-- 剁椒图片 -->
+            <img src="images/duojiao.jpg" alt="剁椒">
+            <h4>剁椒</h4>
+            <p>湘菜特色调味品，由新鲜辣椒剁碎后腌制而成，香辣可口</p>
+          </div>
+
+          <div class="seasoning-item">
+            <!-- 豆豉图片 -->
+            <img src="images/douchi.jpg" alt="豆豉">
+            <h4>豆豉</h4>
+            <p>湘菜常用调味品，由黄豆发酵制成，香味浓郁，是湘菜重要调味料</p>
+          </div>
+
+          <div class="seasoning-item">
+            <!-- 腊味图片 -->
+            <img src="images/lawei.jpg" alt="腊味">
+            <h4>腊味</h4>
+            <p>湖南特色食材，包括腊肉、腊鱼、腊鸡等，香味独特</p>
+          </div>
+
+          <div class="seasoning-item">
+            <!-- 紫苏图片 - 使用Pixabay链接 -->
+            <img src="images/zisu.jpg" alt="紫苏">
+            <h4>紫苏</h4>
+            <p>湘菜常用香料，具有特殊的香气，能去腥增香</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="techniques">
+        <h2>--烹饪技巧--[COOKING TECHNIQUES]</h2>
+        <hr>
+
+        <div class="technique-list">
+          <div class="technique-item">
+            <h4>煨</h4>
+            <p>湘菜中常用的烹饪技法，将原料放入锅中，用小火慢慢加热，使食材充分吸收调味汁。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>蒸</h4>
+            <p>湘菜擅长蒸制技法，尤其擅长使用剁椒等调味品蒸制食材，保持食材的原汁原味。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>炖</h4>
+            <p>湘菜中的炖制技法讲究火候，慢火细炖，使食材酥烂入味，汤汁浓郁。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>炒</h4>
+            <p>湘菜中的炒制技法讲究火候，要求快速翻炒，保持食材的鲜嫩和辣味的渗透。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr style="margin: 0 30px; border-color: #f0f0f0;">
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+  </div>
+</body>
+
+</html>

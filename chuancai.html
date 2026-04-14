@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>中国八大菜系 - 川菜</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1280px;
+      /* 保持最大宽度限制 */
+      margin: 0 auto;
+      /* 关键：左右自动外边距实现居中 */
+      background: #FFF;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+
+    /* 横幅样式 */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .banner-text h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .banner-text p {
+      font-size: 18px;
+    }
+
+    /* 内容区域样式 */
+    .content {
+      padding: 30px;
+    }
+
+    .content h2 {
+      color: #d14334;
+      font-size: 24px;
+      margin-bottom: 10px;
+      border-left: 4px solid #d14334;
+      padding-left: 10px;
+    }
+
+    .content h3 {
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: normal;
+      text-align: justify;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #eee;
+      margin: 20px 0;
+    }
+
+    .clearit {
+      clear: both;
+    }
+
+    /* 图片样式 */
+    .intro-img {
+      margin: 10px 20px 20px 0;
+      max-width: 35%;
+      height: auto;
+      float: left;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 菜品展示样式 */
+    .dish-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .dish-card {
+      width: 48%;
+      margin-bottom: 30px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .dish-info {
+      padding: 15px;
+    }
+
+    .dish-info h3 {
+      color: #d14334;
+      margin-top: 0;
+      font-size: 18px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    /* 特色展示样式 */
+    .features {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      width: 32%;
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .feature-card h3 {
+      color: #d14334;
+      margin: 15px 0;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: #d14334;
+    }
+
+    /* 页脚样式 */
+    .foot {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 14px;
+      background: #f9f9f9;
+    }
+
+    .foot a {
+      color: #d14334;
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+
+
+      .banner {
+        height: 250px;
+      }
+
+      .banner-text {
+        left: 20px;
+        bottom: 15px;
+      }
+
+      .banner-text h1 {
+        font-size: 24px;
+      }
+
+      .banner-text p {
+        font-size: 14px;
+      }
+
+      .intro-img {
+        max-width: 100%;
+        float: none;
+        margin: 0 0 20px 0;
+      }
+
+      .dish-card {
+        width: 100%;
+      }
+
+      .features {
+        flex-direction: column;
+      }
+
+      .feature-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html">鲁菜</a></li>
+        <li><a href="chuancai.html" class="current">川菜</a></li>
+        <li><a href="yuecai.html">粤菜</a></li>
+        <li><a href="sucai.html">苏菜</a></li>
+        <li><a href="zhecai.html">浙菜</a></li>
+        <li><a href="huicai.html">徽菜</a></li>
+        <li><a href="mincai.html">闽菜</a></li>
+        <li><a href="xiangcai.html">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html">形成因素</a></li>
+        <li><a href="jianjie.html">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      <img src="images/chuancai1.jpg" alt="川菜横幅">
+      <div class="banner-text">
+        <h1>川菜 - 麻辣鲜香，百菜百味</h1>
+        <p>中国八大菜系之一，以麻辣著称，讲究调味多变，菜式多样</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>--川菜介绍--[SICHUAN CUISINE]</h2>
+      <hr>
+      <img src="images/chuancai2.jpg" class="intro-img" alt="川菜介绍图">
+
+      <h3>
+       川菜，又称四川菜，是中国八大菜系中最具特色、最富盛名的菜系之一，以其麻辣鲜香、口味多变而闻名于世。川菜起源于四川盆地，已有两千多年的历史，其发展可追溯至古蜀时期，在唐宋时期逐渐成形，至明清时期已蔚为大观，在国内外享有“食在中国，味在四川”的美誉。
+        <br><br>
+       川菜的风味体系极为丰富，其特点是清鲜与醇浓并重，虽以善用麻辣著称，却绝非仅止于麻辣。川菜讲究“一菜一格，百菜百味”，拥有鱼香、麻辣、辣子、陈皮、椒麻、怪味、酸辣等24种经典复合味型，变化无穷，展现出层次分明的味觉艺术。
+        <br><br>
+        在烹调技艺上，川菜手法繁复精巧，涵盖炒、煎、干烧、炸、熏、泡、炖、焖、烩、贴、爆等三十八种之多。辣椒、胡椒、花椒、郫县豆瓣酱等是构成川菜风味的核心调味品，这些调料通过不同的配比与组合，幻化出麻辣、酸辣、椒麻、麻酱、蒜泥、芥末、红油、糖醋、鱼香、怪味等各具特色的味型，每一种都厚实醇浓，令人回味。
+        <br><br>
+       川菜的繁荣与四川独特的地理环境、气候条件、丰饶的物产以及深厚的历史文化底蕴密不可分。四川盆地气候潮湿多雨，当地人以麻辣食物祛湿驱寒，相沿成习；加之盆地内江河纵横，物产丰富，既有山珍河鲜，又有各类时蔬与调味作物，为川菜的形成与发展提供了得天独厚的物质基础。此外，四川作为西南文化重镇，历史上多次移民交融，也促使川菜不断吸收各地饮食精华，终成今日兼容并蓄、雅俗共赏的格局。
+       <br><br>
+       如今，川菜不仅在中国各地广受欢迎，更走向世界，成为中华文化的重要使者。从街边小馆到高档餐厅，川菜以其独特的魅力征服了无数食客，展现出中华饮食文化的博大精深。
+      </h3>
+      <div class="clearit"></div>
+
+      <h2>--经典菜品--[CLASSIC DISHES]</h2>
+      <hr>
+
+      <div class="dish-container">
+        <div class="dish-card">
+          <img src="images/doufu.jpg" alt="麻婆豆腐">
+          <div class="dish-info">
+            <h3>麻婆豆腐</h3>
+            <p>川菜代表作之一，主要原料有豆腐、肉末、辣椒和花椒等。麻婆豆腐具有麻、辣、烫、香、酥、嫩、鲜、活等特点，深受食客喜爱。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/gongbaojiding.jpg" alt="宫保鸡丁">
+          <div class="dish-info">
+            <h3>宫保鸡丁</h3>
+            <p>传统川菜名品，以鸡肉为主料，配以花生米、辣椒等辅料烹制而成。口感鲜香细嫩，辣而不燥，略带甜酸味道。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/yu.jpg" alt="水煮鱼">
+          <div class="dish-info">
+            <h3>水煮鱼</h3>
+            <p>川菜创新菜品，以鲜鱼为主料，配以豆芽、辣椒等辅料，采用水煮技法制成。鱼肉鲜嫩，麻辣鲜香，是川菜麻辣味的经典代表。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/rou.jpg" alt="回锅肉">
+          <div class="dish-info">
+            <h3>回锅肉</h3>
+            <p>传统川菜，以五花肉为主料，先煮后炒，配以青椒、蒜苗等。色泽红亮，肥而不腻，入口浓香，是川菜中家常风味的代表。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>--川菜特色--[CUISINE FEATURES]</h2>
+      <hr>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🌶️</div>
+          <h3>麻辣鲜香</h3>
+          <p>川菜以麻辣著称，但并非只有麻辣。讲究"一菜一格，百菜百味"，拥有24种复合味型，变化无穷。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🍲</div>
+          <h3>调味多变</h3>
+          <p>善用辣椒、花椒、豆瓣酱等调味品，通过不同配比创造出丰富多样的口味层次。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔪</div>
+          <h3>烹调技法多样</h3>
+          <p>拥有炒、煎、干烧、炸、熏、泡、炖、焖等38种烹调方法，技法纯熟精湛。</p>
+        </div>
+      </div>
+    </div>
+
+    <hr style="margin: 0 30px; border-color: #f0f0f0;">
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+
+  </div>
+</body>
+
+</html>

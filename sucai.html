@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>中国八大菜系 - 苏菜</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1280px;
+      /* 保持最大宽度限制 */
+      margin: 0 auto;
+      /* 关键：左右自动外边距实现居中 */
+      background: #FFF;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+
+    /* 横幅样式 */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .banner-text h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .banner-text p {
+      font-size: 18px;
+    }
+
+    /* 内容区域样式 */
+    .content {
+      padding: 30px;
+    }
+
+    .content h2 {
+      color: #d14334;
+      font-size: 24px;
+      margin-bottom: 10px;
+      border-left: 4px solid #d14334;
+      padding-left: 10px;
+    }
+
+    .content h3 {
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: normal;
+      text-align: justify;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #eee;
+      margin: 20px 0;
+    }
+
+    .clearit {
+      clear: both;
+    }
+
+    /* 图片样式 */
+    .intro-img {
+      margin: 10px 20px 20px 0;
+      max-width: 35%;
+      height: auto;
+      float: left;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 菜品展示样式 */
+    .dish-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .dish-card {
+      width: 48%;
+      margin-bottom: 30px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .dish-info {
+      padding: 15px;
+    }
+
+    .dish-info h3 {
+      color: #d14334;
+      margin-top: 0;
+      font-size: 18px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    /* 特色展示样式 */
+    .features {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      width: 32%;
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .feature-card h3 {
+      color: #d14334;
+      margin: 15px 0;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: #d14334;
+    }
+
+    /* 分支菜系样式 */
+    .branch-cuisine {
+      margin-top: 40px;
+    }
+
+    .branch-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .branch-card {
+      width: 23%;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .branch-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* 页脚样式 */
+    .foot {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 14px;
+      background: #f9f9f9;
+    }
+
+    .foot a {
+      color: #d14334;
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+
+      .banner {
+        height: 250px;
+      }
+
+      .banner-text {
+        left: 20px;
+        bottom: 15px;
+      }
+
+      .banner-text h1 {
+        font-size: 24px;
+      }
+
+      .banner-text p {
+        font-size: 14px;
+      }
+
+      .intro-img {
+        max-width: 100%;
+        float: none;
+        margin: 0 0 20px 0;
+      }
+
+      .dish-card {
+        width: 100%;
+      }
+
+      .features {
+        flex-direction: column;
+      }
+
+      .feature-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .branch-card {
+        width: 48%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .branch-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html">鲁菜</a></li>
+        <li><a href="chuancai.html">川菜</a></li>
+        <li><a href="yuecai.html">粤菜</a></li>
+        <li><a href="sucai.html" class="current">苏菜</a></li>
+        <li><a href="zhecai.html">浙菜</a></li>
+        <li><a href="huicai.html">徽菜</a></li>
+        <li><a href="mincai.html">闽菜</a></li>
+        <li><a href="xiangcai.html">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html">形成因素</a></li>
+        <li><a href="jianjie.html">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      <img src="images/sucai1.jpg" alt="苏菜横幅">
+      <div class="banner-text">
+        <h1>苏菜 - 精致细腻，鲜香平和</h1>
+        <p>中国八大菜系之一，以刀工精细、口味平和著称，注重原汁原味</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>--苏菜介绍--[JIANGSU CUISINE]</h2>
+      <hr>
+      <img src="images/sucai2.jpg" class="intro-img" alt="苏菜介绍图">
+
+      <h3>
+        
+苏菜，又称江苏菜，是中国八大菜系之一，起源于江苏省。苏菜以其精致的刀工、鲜香平和的口味和注重原汁原味的烹饪理念而闻名。苏菜讲究“鲜、香、酥、烂、嫩”，注重食材的本味，追求色、香、味、形、器的和谐统一，体现了江南文化“精、雅、细、巧”的审美追求。
+<br><br>
+苏菜的特点是选料严谨，制作精细，注重刀工，讲究火候，口味平和，清鲜而略带甜味。其菜品形态精致，滋味醇和，在烹饪技艺上则擅长炖、焖、蒸、炒，重视调汤，保持原汁。苏菜厨师对刀工的要求近乎苛刻，一块普通的豆腐可切出细如发丝的豆腐丝，一条鱼能片出薄如蝉翼的鱼片，这种精湛的刀工技艺在全国各大菜系中独树一帜。
+<br><br>
+苏菜主要由淮扬菜、金陵菜、苏锡菜和徐海菜等地方风味组成。其中淮扬菜最为著名，素有“东南第一佳味，天下之至美”的美誉。淮扬菜注重鲜活，讲究时令，口味清鲜平和，咸甜适中；金陵菜以南京为中心，兼具四方之美，适应八方之需，尤擅烹制鸭馔；苏锡菜口味偏甜，讲究造型；徐海菜则以鲜咸为主，风格淳朴。这些地方风味各具特色，共同构成了丰富多彩的苏菜体系。
+<br><br>
+苏菜在历史上曾是宫廷御膳的主要来源，对中国的烹饪文化产生了深远影响。其精细的刀工和讲究的烹饪技法，体现了江南文化的精致与典雅。值得一提的是，作为苏菜代表的淮扬菜，因其造型精美、口味平和，已成为国宴的重要组成部分，在对外交流中发挥着重要的文化使者作用。苏菜的烹饪理念强调“以味为核心，以养为目的”，这种注重养生、追求本味的烹饪哲学，至今仍对中国人的饮食观念产生着积极影响。
+ </h3>
+      <div class="clearit"></div>
+
+      <h2>--经典菜品--[CLASSIC DISHES]</h2>
+      <hr>
+
+      <div class="dish-container">
+        <div class="dish-card">
+          <img src="images/guiyu.jpg" alt="松鼠鳜鱼">
+          <div class="dish-info">
+            <h3>松鼠鳜鱼</h3>
+            <p>苏菜经典代表，以鳜鱼为主料，经刀工处理后炸制而成，形似松鼠，外脆里嫩，酸甜适口，是淮扬菜系的招牌菜之一。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/shizitou.jpg" alt="清炖蟹粉狮子头">
+          <div class="dish-info">
+            <h3>清炖蟹粉狮子头</h3>
+            <p>淮扬菜名品，选用猪肉和蟹肉制成大肉丸，清炖而成。肉质鲜嫩，汤清味美，是体现苏菜"清淡平和"特点的典范。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/dazhugansi.jpg" alt="大煮干丝">
+          <div class="dish-info">
+            <h3>大煮干丝</h3>
+            <p>传统淮扬菜，以豆腐干为主料，切细丝后与鸡汤、虾仁等一同烹煮。刀工精细，味道鲜美，体现了苏菜对刀工和汤料的讲究。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/shuijingyaorou.jpg" alt="水晶肴肉">
+          <div class="dish-info">
+            <h3>水晶肴肉</h3>
+            <p>镇江传统名菜，选用猪前蹄，经特殊工艺制作而成。肉红皮白，卤冻透明，肉质鲜嫩，味道鲜美，是苏菜中的冷盘佳品。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>--苏菜特色--[CUISINE FEATURES]</h2>
+      <hr>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🔪</div>
+          <h3>刀工精细</h3>
+          <p>苏菜尤其注重刀工，讲究"一刀成菜"，刀法多样，能将食材切成丝、片、条、块、茸等各种形状，形态美观。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🍲</div>
+          <h3>口味平和</h3>
+          <p>苏菜口味清鲜平和，咸甜适中，不过分追求刺激，注重食材本味，讲究原汁原味，鲜香醇厚。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3>讲究火候</h3>
+          <p>苏菜烹饪技法多样，尤其擅长炖、焖、蒸、烧等，对火候的控制极为讲究，追求菜品的酥烂脱骨而不失其形。</p>
+        </div>
+      </div>
+
+      <div class="branch-cuisine">
+        <h2>--苏菜分支--[BRANCHES OF JIANGSU CUISINE]</h2>
+        <hr>
+
+        <div class="branch-container">
+          <div class="branch-card">
+            <img src="images/huaiyangcai.jpg" alt="淮扬菜">
+            <h3>淮扬菜</h3>
+            <p>以扬州、淮安为中心，口味清鲜平和，咸甜适中</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/jinlingcai.jpg" alt="金陵菜">
+            <h3>金陵菜</h3>
+            <p>以南京为中心，口味醇和，精细雅致</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/suxicai.jpg" alt="苏锡菜">
+            <h3>苏锡菜</h3>
+            <p>以苏州、无锡为中心，口味偏甜，讲究时令</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/xuhai.jpg" alt="徐海菜">
+            <h3>徐海菜</h3>
+            <p>以徐州、连云港为中心，口味咸鲜，略带五香</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr style="margin: 0 30px; border-color: #f0f0f0;">
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+  </div>
+</body>
+
+</html>

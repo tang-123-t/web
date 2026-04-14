@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>中国八大菜系 - 徽菜</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1280px;
+      /* 保持最大宽度限制 */
+      margin: 0 auto;
+      /* 关键：左右自动外边距实现居中 */
+      background: #FFF;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+
+    /* 横幅样式 */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .banner-text h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .banner-text p {
+      font-size: 18px;
+    }
+
+    /* 内容区域样式 */
+    .content {
+      padding: 30px;
+    }
+
+    .content h2 {
+      color: #d14334;
+      font-size: 24px;
+      margin-bottom: 10px;
+      border-left: 4px solid #d14334;
+      padding-left: 10px;
+    }
+
+    .content h3 {
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: normal;
+      text-align: justify;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #eee;
+      margin: 20px 0;
+    }
+
+    .clearit {
+      clear: both;
+    }
+
+    /* 图片样式 */
+    .intro-img {
+      margin: 10px 20px 20px 0;
+      max-width: 35%;
+      height: auto;
+      float: left;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 菜品展示样式 */
+    .dish-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .dish-card {
+      width: 48%;
+      margin-bottom: 30px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .dish-info {
+      padding: 15px;
+    }
+
+    .dish-info h3 {
+      color: #d14334;
+      margin-top: 0;
+      font-size: 18px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    /* 特色展示样式 */
+    .features {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      width: 32%;
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .feature-card h3 {
+      color: #d14334;
+      margin: 15px 0;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: #d14334;
+    }
+
+    /* 分支菜系样式 */
+    .branch-cuisine {
+      margin-top: 40px;
+    }
+
+    .branch-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .branch-card {
+      width: 23%;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .branch-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* 烹饪技巧样式 */
+    .techniques {
+      margin-top: 40px;
+    }
+
+    .technique-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .technique-item {
+      width: 48%;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .technique-item h4 {
+      color: #d14334;
+      margin-bottom: 10px;
+    }
+
+    /* 食材特色样式 */
+    .ingredients {
+      margin-top: 40px;
+    }
+
+    .ingredient-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .ingredient-item {
+      width: 23%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .ingredient-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* 页脚样式 */
+    .foot {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 14px;
+      background: #f9f9f9;
+    }
+
+    .foot a {
+      color: #d14334;
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+
+      .banner {
+        height: 250px;
+      }
+
+      .banner-text {
+        left: 20px;
+        bottom: 15px;
+      }
+
+      .banner-text h1 {
+        font-size: 24px;
+      }
+
+      .banner-text p {
+        font-size: 14px;
+      }
+
+      .intro-img {
+        max-width: 100%;
+        float: none;
+        margin: 0 0 20px 0;
+      }
+
+      .dish-card {
+        width: 100%;
+      }
+
+      .features {
+        flex-direction: column;
+      }
+
+      .feature-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .branch-card,
+      .ingredient-item {
+        width: 48%;
+      }
+
+      .technique-item {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .branch-card,
+      .ingredient-item {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html">鲁菜</a></li>
+        <li><a href="chuancai.html">川菜</a></li>
+        <li><a href="yuecai.html">粤菜</a></li>
+        <li><a href="sucai.html">苏菜</a></li>
+        <li><a href="zhecai.html">浙菜</a></li>
+        <li><a href="huicai.html" class="current">徽菜</a></li>
+        <li><a href="mincai.html">闽菜</a></li>
+        <li><a href="xiangcai.html">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html">形成因素</a></li>
+        <li><a href="jianjie.html">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      <img src="images/huicai1.jpg" alt="徽菜横幅">
+      <div class="banner-text">
+        <h1>徽菜 - 重油重色，火功独到</h1>
+        <p>中国八大菜系之一，以烹制山珍野味著称，讲究火功，注重食补</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>--徽菜介绍--[ANHUI CUISINE]</h2>
+      <hr>
+      <img src="images/huicai2.jpg" class="intro-img" alt="徽菜介绍图">
+
+      <h3>
+徽菜，又称安徽菜，是中国八大菜系之一，起源于安徽省徽州地区。徽菜以其独特的重油重色、火功独到而闻名，擅长烹制山珍野味，讲究食补，注重原汁原味，具有浓郁的地方特色和文化底蕴。
+<br><br>
+
+
+
+徽菜的特点是选料严谨，火功独到，擅长烧、炖、蒸等烹饪技法，讲究食补与药膳结合。徽菜在烹饪过程中注重保持食材的原汁原味，口味以咸鲜为主，讲究"三重"——重油、重色、重火功。其中，"重油"源于山区劳动人民对热量的需求；"重色"体现在善用酱油、冰糖等调味调色；"重火功"则表现在讲究慢火细炖、武火急炒的技艺精髓，使菜肴既保持营养，又入味透彻。
+<br><br>
+
+
+
+徽菜主要由皖南菜、皖江菜、合肥菜、淮南菜、皖北菜五大风味组成。其中皖南菜（徽州菜）最为著名，以烹制山珍野味见长，讲究火功，擅长烧、炖；皖江菜以沿江水产为主，讲究刀工，注重形色；合肥菜兼具南北特点，口味适中；淮南菜以豆腐宴闻名；皖北菜则受中原影响，口味偏咸鲜。这五大风味各具特色，共同构成了徽菜的完整体系。
+
+<br><br>
+
+
+徽菜的发展与徽州地区的地理环境、历史文化密不可分。徽州地处皖南山区，盛产山珍野味，为徽菜提供了丰富的食材资源。明清时期，徽商崛起，他们将家乡的饮食文化传播到全国各地，同时吸收各地烹饪精华，促进了徽菜的完善和发展。徽菜在历史上曾是徽商宴请宾客的重要菜系，其独特的烹饪技艺和饮食文化，不仅体现了徽州人的智慧，也成为徽文化的重要组成部分。
+<br><br>
+
+
+
+值得一提的是，徽菜在保持传统特色的同时，也在不断创新。如今，徽菜既保留了传统的"三重"特点，又适应现代人对健康饮食的需求，在油、盐的使用上更加科学合理。从臭鳜鱼的独特风味，到毛豆腐的匠心独运，每一道经典徽菜都承载着深厚的历史文化，展现着徽州人独特的饮食智慧。
+
+
+
+        </h3>
+      <div class="clearit"></div>
+
+      <h2>--经典菜品--[CLASSIC DISHES]</h2>
+      <hr>
+
+      <div class="dish-container">
+        <div class="dish-card">
+          <img src="images/chouguiyu.jpg" alt="臭鳜鱼">
+          <div class="dish-info">
+            <h3>臭鳜鱼</h3>
+            <p>徽菜经典代表，选用新鲜鳜鱼，经过特殊腌制发酵后烹制而成。闻起来微臭，吃起来却异常鲜美，肉质鲜嫩，是徽菜的代表作之一。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/maodoufu.jpg" alt="毛豆腐">
+          <div class="dish-info">
+            <h3>毛豆腐</h3>
+            <p>徽州传统名菜，选用优质黄豆制成豆腐，经过发酵长出白色菌丝后煎制而成。外皮金黄，内里绵软，味道独特，营养丰富。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/huotuidunjiayu.jpg" alt="火腿炖甲鱼">
+          <div class="dish-info">
+            <h3>火腿炖甲鱼</h3>
+            <p>徽菜传统名品，选用优质火腿和鲜活甲鱼，慢火炖制而成。汤清味醇，肉质鲜嫩，营养丰富，是徽菜中的滋补佳品。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/wenzhengshansun.jpg" alt="问政山笋">
+          <div class="dish-info">
+            <h3>问政山笋</h3>
+            <p>徽州特色菜，选用问政山特产竹笋，配以火腿、香菇等食材烧制而成。笋质脆嫩，味道鲜美，体现了徽菜对山珍食材的独特烹制技艺。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>--徽菜特色--[CUISINE FEATURES]</h2>
+      <hr>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3>重油重色</h3>
+          <p>徽菜讲究"三重"——重油、重色、重火功，油色红亮，味道浓郁，体现了徽菜独特的烹饪风格。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🏔️</div>
+          <h3>山珍野味</h3>
+          <p>徽菜擅长烹制山珍野味，如笋、菇、菌、野禽等，充分利用徽州山区的丰富物产。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🍲</div>
+          <h3>火功独到</h3>
+          <p>徽菜注重火候的掌握，擅长烧、炖、蒸等技法，讲究慢火细炖，使食材充分入味。</p>
+        </div>
+      </div>
+
+      <div class="branch-cuisine">
+        <h2>--徽菜分支--[BRANCHES OF ANHUI CUISINE]</h2>
+        <hr>
+
+        <div class="branch-container">
+          <div class="branch-card">
+            <img src="images/wannancai.jpg" alt="皖南菜">
+            <h3>皖南菜</h3>
+            <p>以徽州为中心，擅长烹制山珍野味，重油重色，火功独到</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/wanjiangcai.jpg" alt="皖江菜">
+            <h3>皖江菜</h3>
+            <p>以安庆、芜湖为中心，口味清淡，擅长烹制江鲜水产</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/hefeicai.jpg" alt="合肥菜">
+            <h3>合肥菜</h3>
+            <p>以合肥为中心，口味适中，兼收并蓄，具有融合特色</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/huainancai.jpg" alt="淮南菜">
+            <h3>淮南菜</h3>
+            <p>以淮南为中心，以豆腐制品见长，口味清淡鲜美</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ingredients">
+        <h2>--特色食材--[SPECIAL INGREDIENTS]</h2>
+        <hr>
+
+        <div class="ingredient-list">
+          <div class="ingredient-item">
+            <img src="images/huizhouhuotui.jpg" alt="徽州火腿">
+            <h4>徽州火腿</h4>
+            <p>徽菜重要调味品，肉质鲜美，香味浓郁</p>
+          </div>
+
+          <div class="ingredient-item">
+            <img src="images/wenzhengshansun.jpg" alt="问政山笋">
+            <h4>问政山笋</h4>
+            <p>徽州特产，质脆嫩，味鲜美，是徽菜重要食材</p>
+          </div>
+
+          <div class="ingredient-item">
+            <img src="images/huangshanshier.jpg" alt="黄山石耳">
+            <h4>黄山石耳</h4>
+            <p>黄山特产，质地柔软，味道鲜美，营养价值高</p>
+          </div>
+
+          <div class="ingredient-item">
+            <img src="images/shexianhuagu.jpg" alt="歙县花菇">
+            <h4>歙县花菇</h4>
+            <p>徽州特产香菇，肉质肥厚，香味浓郁</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="techniques">
+        <h2>--烹饪技巧--[COOKING TECHNIQUES]</h2>
+        <hr>
+
+        <div class="technique-list">
+          <div class="technique-item">
+            <h4>烧</h4>
+            <p>徽菜中最常用的烹饪技法，讲究火候的掌握，使食材充分吸收调味汁，味道浓郁。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>炖</h4>
+            <p>徽菜擅长炖制技法，慢火细炖，使食材酥烂入味，汤汁醇厚。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>蒸</h4>
+            <p>徽菜中的蒸制技法能最大程度保留食材的原汁原味，尤其适合山珍野味。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>腌</h4>
+            <p>徽菜独特的腌制技法，如臭鳜鱼的制作，通过特殊发酵工艺形成独特风味。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr style="margin: 0 30px; border-color: #f0f0f0;">
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+  </div>
+</body>
+
+</html>

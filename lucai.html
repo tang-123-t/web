@@ -1,0 +1,373 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>中国八大菜系 - 鲁菜</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #FFF;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .banner-text h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .banner-text p {
+      font-size: 18px;
+    }
+
+    /* 内容区域样式 */
+    .content {
+      padding: 30px;
+    }
+
+    .content h2 {
+      color: #d14334;
+      font-size: 24px;
+      margin-bottom: 10px;
+      border-left: 4px solid #d14334;
+      padding-left: 10px;
+    }
+
+    .content h3 {
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: normal;
+      text-align: justify;
+    }
+
+    h2 {
+      color: #d14343;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: #e0e0e0;
+      margin: 15px 0 25px;
+    }
+
+    .clearit {
+      clear: both;
+    }
+
+    .dish-section {
+      margin: 30px 0;
+    }
+
+    /* 优化菜品卡片样式 - 仅调整此处 */
+    .dish-card {
+      display: flex;
+      margin-bottom: 30px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      align-items: center;
+      /* 垂直居中对齐 */
+    }
+
+    .dish-img {
+      flex: 0 0 35%;
+      /* 减小图片占比，从40%调整为35% */
+      max-height: 300px;
+      /* 限制图片最大高度 */
+    }
+
+    .dish-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-info {
+      flex: 0 0 65%;
+      /* 增加文字区域占比，从60%调整为65% */
+      padding: 25px;
+      /* 增加内边距 */
+    }
+
+    .dish-info h4 {
+      color: #d14343;
+      font-size: 22px;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .dish-info p {
+      margin-bottom: 18px;
+      line-height: 1.8;
+      /* 增加行高 */
+      font-size: 15px;
+    }
+
+    /* 新增菜品历史渊源补充文字 */
+    .dish-history {
+      font-size: 14px;
+      color: #666;
+      padding-top: 10px;
+      border-top: 1px dashed #eee;
+      margin-top: 10px;
+    }
+
+    .characteristics {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 40px 0;
+      background: #fcf6f6;
+      padding: 25px;
+      border-radius: 8px;
+    }
+
+    .characteristics h3 {
+      width: 100%;
+      margin-bottom: 20px;
+      color: #d14343;
+    }
+
+    .char-item {
+      flex: 0 0 50%;
+      padding: 10px;
+    }
+
+    .char-item h4 {
+      color: #d14343;
+      font-size: 19px;
+      margin-bottom: 10px;
+
+    }
+
+    .foot {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 14px;
+      background: #f9f9f9;
+    }
+
+    .foot a {
+      color: #d14334;
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      text-decoration: underline;
+    }
+
+
+    @media (max-width: 768px) {
+      .banner {
+        height: 250px;
+      }
+
+      .banner-text {
+        left: 20px;
+        bottom: 15px;
+      }
+
+      .banner-text h1 {
+        font-size: 24px;
+      }
+
+      .banner-text p {
+        font-size: 14px;
+      }
+
+      .dish-card {
+        flex-direction: column;
+      }
+
+      .dish-img,
+      .dish-info {
+        flex: 0 0 100%;
+      }
+
+      .char-item {
+        flex: 0 0 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html" class="current">鲁菜</a></li>
+        <li><a href="chuancai.html">川菜</a></li>
+        <li><a href="yuecai.html">粤菜</a></li>
+        <li><a href="sucai.html">苏菜</a></li>
+        <li><a href="zhecai.html">浙菜</a></li>
+        <li><a href="huicai.html">徽菜</a></li>
+        <li><a href="mincai.html">闽菜</a></li>
+        <li><a href="xiangcai.html">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html">形成因素</a></li>
+        <li><a href="jianjie.html">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+    <div class="banner">
+      <img src="images/lucai1.jpg" alt="鲁菜特色菜肴展示">
+      <div class="banner-text">
+        <h1>鲁菜 - 咸鲜纯正，火候精湛</h1>
+        <p>中国八大菜系之一，以咸鲜为主，讲究火候，精于制汤，为北方菜系代表</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>--鲁菜介绍--[SHANDONG CUISINE]</h2>
+      <hr>
+      <img src="images/lucai2.jpg"
+        style="margin: 10px 20px 20px 0; max-width:30%; height:auto; float:left; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.1);"
+        alt="鲁菜经典菜品集合">
+
+      <h3>
+        鲁菜，起源于山东的齐鲁风味，是中国八大菜系中唯一的自发型菜系，也是历史最悠久、技法最丰富、烹饪难度最高、最见功力的菜系，素有“八大菜系之首”的美誉。其发展可追溯至春秋战国时期，历经数千年的演变与积淀，逐渐形成了独具特色的烹饪体系和饮食文化。
+        <br><br>
+        鲁菜在选材上极为讲究，注重原料的质地优良，尤其强调以盐提鲜，以汤壮鲜，其调味讲求咸鲜纯正，突出食材的本味。在烹调方法上，鲁菜涵盖了爆、扒、熘、炸、炒、蒸、烧、熏、腊、焖、酱、腌等多种技法，其中尤以爆、扒等技艺最为精湛。爆法讲究急火快炒，瞬间锁住食材的鲜嫩与营养；扒法则注重成菜形态的整齐美观，汁液浓郁而味醇厚，体现了鲁菜对烹饪工艺的精益求精。
+        <br><br>
+        自明清时期起，鲁菜便大量进入宫廷，成为御膳的支柱，对北京、天津、华北以及东北等地区的饮食文化产生了广泛而深远的影响。其风格雍容华贵、中正大气，兼具平和养生的特点，与儒家文化所倡导的“中和”思想高度契合，因而被誉为“北方菜系的代表”。
+        <br><br>
+        川菜的繁荣与四川独特的地理环境、气候条件、丰饶的物产以及深厚的历史文化底蕴密不可分。四川盆地气候潮湿多雨，当地人以麻辣食物祛湿驱寒，相沿成习；加之盆地内江河纵横，物产丰富，既有山珍河鲜，又有各类时蔬与调味作物，为川菜的形成与发展提供了得天独厚的物质基础。此外，四川作为西南文化重镇，历史上多次移民交融，也促使川菜不断吸收各地饮食精华，终成今日兼容并蓄、雅俗共赏的格局。
+      </h3>
+      <div class="clearit"></div>
+
+
+      <h2>--鲁菜特点--[CUISINE FEATURES]</h2>
+      <div class="characteristics">
+
+        <div class="char-item">
+          <h4>咸鲜为主</h4>
+          <p>鲁菜注重原料本身的味道，讲究"咸鲜纯正"，突出食材的本味，调味不过于复杂。</p>
+        </div>
+        <div class="char-item">
+          <h4>精于制汤</h4>
+          <p>鲁菜注重高汤的调制，清汤、奶汤的调制和使用都有严格规定，清汤清澈见底，奶汤洁白醇厚。</p>
+        </div>
+        <div class="char-item">
+          <h4>善烹海味</h4>
+          <p>山东靠海，鲁菜尤其擅长烹制各种海鲜，如海参、鲍鱼、对虾、鱼翅、贝类等。</p>
+        </div>
+        <div class="char-item">
+          <h4>注重火候</h4>
+          <p>鲁菜烹饪讲究火候，爆炒技法要求急火快炒，保持食材的鲜嫩口感。</p>
+        </div>
+      </div>
+
+      <div class="dish-section">
+        <h2>--经典鲁菜--[CLASSIC DISHES]</h2>
+        <hr>
+
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="images/haishen.jpg" alt="葱烧海参">
+          </div>
+          <div class="dish-info">
+            <h4>葱烧海参</h4>
+            <p>鲁菜经典代表菜之一，以山东特产大葱和海参为主料烹制而成。海参柔软滑润，葱香浓郁，色泽红亮，滋味鲜美，营养丰富。</p>
+            <p>特点：海参清鲜，柔软香滑，葱段香浓，食后无余汁。能够保持海参的原味，并充分发挥出山东大葱的独特香味。</p>
+            <div class="dish-history">
+              历史渊源：葱烧海参起源于清代，原是宫廷宴席菜品，后传入民间。山东沿海盛产优质海参，当地厨师创新性地将章丘大葱与海参同烧，既去除了海参的腥味，又增添了独特的葱香，成为鲁菜中的经典。
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="images/dachang.jpg" alt="九转大肠">
+          </div>
+          <div class="dish-info">
+            <h4>九转大肠</h4>
+            <p>济南传统名菜，制作工艺复杂，需经过煮、炸、烧等多道工序。成菜后大肠红润透亮，肥而不腻，口感软嫩，五味俱全。</p>
+            <p>特点：色泽红润，质地软嫩，兼有酸、甜、香、辣、咸五味，鲜香味美，异常适口。因制作工序复杂如道家炼九转金丹，故名。</p>
+            <div class="dish-history">
+              历史渊源：始于清朝光绪初年，由济南九华楼酒店首创。据说当初店主根据客人建议，对传统烧大肠进行改良，增加了多道工序和调味，使菜品味道层次更加丰富，因工序繁复如同道家九转炼丹而得名。
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="images/liyu.jpg" alt="糖醋鲤鱼">
+          </div>
+          <div class="dish-info">
+            <h4>糖醋鲤鱼</h4>
+            <p>山东济南传统名菜，选用黄河鲤鱼，先经油炸至金黄，再浇上糖醋汁。造型优美，外焦里嫩，甜酸适口。</p>
+            <p>特点：鱼尾翘起，色如琥珀，外焦里嫩，具有香、酥、酸、甜、咸的独特风味。上桌时热气腾腾，香气扑鼻，令人食欲大增。</p>
+            <div class="dish-history">
+              历史渊源：糖醋鲤鱼历史悠久，早在《齐民要术》中就有相关记载。山东黄河流域盛产优质鲤鱼，当地厨师结合北方人喜食酸甜口味的特点，创造出这道名菜，成为喜庆宴席上的常见菜品，象征"年年有余"。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr style="margin: 0 30px; border-color: #f0f0f0;">
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+  </div>
+</body>
+
+</html>

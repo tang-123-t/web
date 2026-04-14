@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>中国八大菜系 - 粤菜</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1280px;
+      /* 保持最大宽度限制 */
+      margin: 0 auto;
+      /* 关键：左右自动外边距实现居中 */
+      background: #FFF;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+
+    /* 横幅样式 */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .banner-text h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .banner-text p {
+      font-size: 18px;
+    }
+
+    /* 内容区域样式 */
+    .content {
+      padding: 30px;
+    }
+
+    .content h2 {
+      color: #d14334;
+      font-size: 24px;
+      margin-bottom: 10px;
+      border-left: 4px solid #d14334;
+      padding-left: 10px;
+    }
+
+    .content h3 {
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: normal;
+      text-align: justify;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #eee;
+      margin: 20px 0;
+    }
+
+    .clearit {
+      clear: both;
+    }
+
+    /* 图片样式 */
+    .intro-img {
+      margin: 10px 20px 20px 0;
+      max-width: 35%;
+      height: auto;
+      float: left;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 菜品展示样式 */
+    .dish-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .dish-card {
+      width: 48%;
+      margin-bottom: 30px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .dish-info {
+      padding: 15px;
+    }
+
+    .dish-info h3 {
+      color: #d14334;
+      margin-top: 0;
+      font-size: 18px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    /* 特色展示样式 */
+    .features {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      width: 32%;
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .feature-card h3 {
+      color: #d14334;
+      margin: 15px 0;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: #d14334;
+    }
+
+    /* 页脚样式 */
+    .foot {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 14px;
+      background: #f9f9f9;
+    }
+
+    .foot a {
+      color: #d14334;
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+
+      .banner {
+        height: 250px;
+      }
+
+      .banner-text {
+        left: 20px;
+        bottom: 15px;
+      }
+
+      .banner-text h1 {
+        font-size: 24px;
+      }
+
+      .banner-text p {
+        font-size: 14px;
+      }
+
+      .intro-img {
+        max-width: 100%;
+        float: none;
+        margin: 0 0 20px 0;
+      }
+
+      .dish-card {
+        width: 100%;
+      }
+
+      .features {
+        flex-direction: column;
+      }
+
+      .feature-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html">鲁菜</a></li>
+        <li><a href="chuancai.html">川菜</a></li>
+        <li><a href="yuecai.html" class="current">粤菜</a></li>
+        <li><a href="sucai.html">苏菜</a></li>
+        <li><a href="zhecai.html">浙菜</a></li>
+        <li><a href="huicai.html">徽菜</a></li>
+        <li><a href="mincai.html">闽菜</a></li>
+        <li><a href="xiangcai.html">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html">形成因素</a></li>
+        <li><a href="jianjie.html">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      <img src="images/yuecai1.jpg" alt="粤菜横幅">
+      <div class="banner-text">
+        <h1>粤菜 - 清淡鲜美，原汁原味</h1>
+        <p>中国八大菜系之一，以清淡、鲜美著称，注重食材本味</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>--粤菜介绍--[GUANGDONG CUISINE]</h2>
+      <hr>
+      <img src="images/yuecai2.jpg" class="intro-img" alt="粤菜介绍图">
+
+      <h3>
+        粤菜，又称广东菜，是中国八大菜系之一，源自中国岭南地区的广东省。粤菜以其独特的清淡鲜美、原汁原味而闻名，讲究“清而不淡，鲜而不俗，嫩而不生，油而不腻”的烹饪理念，在国内外享有“食在广州”的美誉，是中国最具国际影响力的菜系之一。
+        <br><br>
+        粤菜最显著的特点是选料广博奇杂，飞禽走兽、山珍海味无不纳入烹饪范畴，且对食材的时令性要求极高。在配料运用上讲究多而巧，注重质与味的和谐统一。虽然口味整体偏于清淡，但粤菜厨师善于通过精准的火候控制和调味技巧，实现清中求鲜、淡中求美的境界，使每一道菜都展现出食材最本真的风味。
+        <br><br>
+        在烹饪技艺上，粤菜手法多样且富于变化，尤以炒、蒸、灼、炖、焖、焗、烤等技法见长。其中“蒸”最能体现粤菜对原味的追求，“灼”则彰显了对食材新鲜度的极致要求。粤菜尤其擅长烹制生猛海鲜和时令蔬菜，通过简练的烹饪手法凸显食材的天然美味。
+         <br><br>
+        粤菜体系主要由广州菜、潮州菜、东江菜三大地方风味组成。广州菜作为粤菜的代表，用料广博，选料精细，技艺精良，讲究“镬气”，善于创新变化；潮州菜以烹制海鲜见长，刀工精湛细腻，口味偏重香、浓、鲜、甜，尤以卤水、打冷等特色菜肴著称；东江菜（又称客家菜）则主料突出，造型朴实，讲究香浓入味，充满独特的乡土风味。
+         <br><br>
+        粤菜对食材的新鲜度和火候的掌握有着近乎苛刻的要求。在调味方面，粤菜讲究“五滋六味”的完整味型体系：五滋即香、松、臭、肥、浓，六味即酸、甜、苦、辣、咸、鲜。这种丰富的味觉层次，使得粤菜既能保持清淡本色，又能呈现出变化无穷的味觉体验。
+         <br><br>
+      值得一提的是，粤菜的点心文化同样博大精深。从虾饺、烧卖到叉烧包、肠粉，粤式点心以其精致的外形和细腻的口感，成为粤菜体系中不可或缺的重要组成部分。随着广东人远赴海外，粤菜也在世界各地生根发芽，成为传播中华饮食文化的重要使者。
+
+
+      
+      </h3>
+      <div class="clearit"></div>
+
+      <h2>--经典菜品--[CLASSIC DISHES]</h2>
+      <hr>
+
+      <div class="dish-container">
+        <div class="dish-card">
+          <img src="images/baiqieji.jpg" alt="白切鸡">
+          <div class="dish-info">
+            <h3>白切鸡</h3>
+            <p>粤菜经典代表，选用优质三黄鸡，经过浸煮工艺制作而成。鸡肉鲜嫩，皮爽肉滑，原汁原味，配以姜葱蘸料，鲜美无比。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/kaoruzhu.jpg" alt="烤乳猪">
+          <div class="dish-info">
+            <h3>烤乳猪</h3>
+            <p>粤菜传统名菜，选用幼嫩乳猪，经过腌制、挂炉烤制而成。皮脆肉嫩，色泽红亮，香气四溢，是广东宴席上的重要菜品。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/qingzhengyu.jpg" alt="清蒸鱼">
+          <div class="dish-info">
+            <h3>清蒸鱼</h3>
+            <p>粤菜海鲜代表作，选用鲜活海鱼，配以姜丝、葱丝清蒸而成。鱼肉鲜嫩，汤汁清澈，最大程度保留了鱼的原汁原味。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/laohuoliangtang.jpg" alt="老火靓汤">
+          <div class="dish-info">
+            <h3>老火靓汤</h3>
+            <p>广东饮食文化的重要组成部分，选用多种食材，经过长时间慢火熬制而成。汤味浓郁，营养丰富，具有滋补养生的功效。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>--粤菜特色--[CUISINE FEATURES]</h2>
+      <hr>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🥬</div>
+          <h3>清淡鲜美</h3>
+          <p>粤菜注重食材的原汁原味，调味清淡，追求"清中求鲜、淡中求美"的烹饪理念，突出食材本身的鲜美。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🍤</div>
+          <h3>选料广博</h3>
+          <p>粤菜选料广博奇异，尤其擅长烹制海鲜和时令蔬菜，注重食材的新鲜度和质量，追求"不时不食"。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🍲</div>
+          <h3>技法多样</h3>
+          <p>粤菜烹饪技法多样，尤其擅长炒、蒸、炖、焖等，注重火候的精准控制，力求保持食材的营养和原味。</p>
+        </div>
+      </div>
+    </div>
+
+    <hr style="margin: 0 30px; border-color: #f0f0f0;">
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+  </div>
+</body>
+
+</html>

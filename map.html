@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>八大菜系美食旅游地图</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Microsoft YaHei', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #7f8c8d;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .timeline-container {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+      cursor: grab;
+      user-select: none;
+      height: 500px;
+    }
+
+    .timeline-container:active {
+      cursor: grabbing;
+    }
+
+    .timeline {
+      display: flex;
+      transition: transform 0.5s ease-out;
+      padding: 20px 0;
+      position: relative;
+      height: 100%;
+      width: max-content;
+    }
+
+    .cuisine-node {
+      flex: 0 0 200px;
+      margin: 0 40px;
+      border-radius: 50%;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .cuisine-node:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .cuisine-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+
+    /* 菜系名称 - 默认显示在卡片上 */
+    .cuisine-title {
+      position: relative;
+      z-index: 2;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      transition: all 0.3s ease;
+    }
+
+    /* 圆形信息框 - 悬停时显示 */
+    .cuisine-info {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 3;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .cuisine-node:hover .cuisine-info {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cuisine-node:hover .cuisine-title {
+      opacity: 0;
+    }
+
+    .cuisine-name {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #2c3e50;
+    }
+
+    .cuisine-desc {
+      font-size: 0.8rem;
+      color: #7f8c8d;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .cuisine-link {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #3498db;
+      color: white;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: background 0.3s;
+    }
+
+    .cuisine-link:hover {
+      background: #2980b9;
+    }
+
+    .instruction {
+      text-align: center;
+      margin-top: 20px;
+      color: #7f8c8d;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .cuisine-node {
+        flex: 0 0 150px;
+        width: 150px;
+        height: 150px;
+        margin: 0 20px;
+      }
+
+      .cuisine-title {
+        font-size: 1.2rem;
+      }
+
+      .cuisine-info {
+        padding: 15px;
+      }
+
+      .cuisine-name {
+        font-size: 1.1rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>八大菜系美食旅游地图</h1>
+      <p class="subtitle">探索中国八大菜系的独特风味与文化背景，点击节点了解更多</p>
+    </header>
+
+    <div class="timeline-container" id="timelineContainer">
+      <div class="timeline" id="timeline">
+        <!-- 鲁菜 -->
+        <div class="cuisine-node" data-index="0" style="margin-top: -40px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">鲁菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">鲁菜</h3>
+            <p class="cuisine-desc">山东菜系，以咸鲜为主，讲究火候，注重食材本味。</p>
+            <a href="https://baike.baidu.com/item/鲁菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <!-- 川菜 -->
+        <div class="cuisine-node" data-index="1" style="margin-top: 20px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">川菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">川菜</h3>
+            <p class="cuisine-desc">四川菜系，以麻辣著称，调味多变，菜式多样。</p>
+            <a href="https://baike.baidu.com/item/川菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <!-- 粤菜 -->
+        <div class="cuisine-node" data-index="2" style="margin-top: -30px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">粤菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">粤菜</h3>
+            <p class="cuisine-desc">广东菜系，讲究鲜、嫩、爽、滑，擅长小炒。</p>
+            <a href="https://baike.baidu.com/item/粤菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <!-- 苏菜 -->
+        <div class="cuisine-node" data-index="3" style="margin-top: 10px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1511910849309-0dffb8785146?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">苏菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">苏菜</h3>
+            <p class="cuisine-desc">江苏菜系，注重刀工，口味平和，善用炖、焖。</p>
+            <a href="https://baike.baidu.com/item/苏菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <!-- 闽菜 -->
+        <div class="cuisine-node" data-index="4" style="margin-top: -20px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1551504739-5d1c392c994a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">闽菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">闽菜</h3>
+            <p class="cuisine-desc">福建菜系，以烹制山珍海味著称，口味清鲜。</p>
+            <a href="https://baike.baidu.com/item/闽菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <!-- 浙菜 -->
+        <div class="cuisine-node" data-index="5" style="margin-top: 15px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">浙菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">浙菜</h3>
+            <p class="cuisine-desc">浙江菜系，菜式小巧玲珑，清俊逸秀，鲜美滑嫩。</p>
+            <a href="https://baike.baidu.com/item/浙菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <!-- 湘菜 -->
+        <div class="cuisine-node" data-index="6" style="margin-top: -25px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">湘菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">湘菜</h3>
+            <p class="cuisine-desc">湖南菜系，注重香辣、酸辣，口味浓郁。</p>
+            <a href="https://baike.baidu.com/item/湘菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <!-- 徽菜 -->
+        <div class="cuisine-node" data-index="7" style="margin-top: 5px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">徽菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">徽菜</h3>
+            <p class="cuisine-desc">安徽菜系，擅长烧、炖，讲究火功，口味咸鲜。</p>
+            <a href="https://baike.baidu.com/item/徽菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <!-- 重复所有菜系，实现无缝循环 -->
+        <div class="cuisine-node" data-index="8" style="margin-top: -40px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">鲁菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">鲁菜</h3>
+            <p class="cuisine-desc">山东菜系，以咸鲜为主，讲究火候，注重食材本味。</p>
+            <a href="https://baike.baidu.com/item/鲁菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <div class="cuisine-node" data-index="9" style="margin-top: 20px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">川菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">川菜</h3>
+            <p class="cuisine-desc">四川菜系，以麻辣著称，调味多变，菜式多样。</p>
+            <a href="https://baike.baidu.com/item/川菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <div class="cuisine-node" data-index="10" style="margin-top: -30px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1563379091339-03246963d96c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">粤菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">粤菜</h3>
+            <p class="cuisine-desc">广东菜系，讲究鲜、嫩、爽、滑，擅长小炒。</p>
+            <a href="https://baike.baidu.com/item/粤菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <div class="cuisine-node" data-index="11" style="margin-top: 10px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1511910849309-0dffb8785146?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">苏菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">苏菜</h3>
+            <p class="cuisine-desc">江苏菜系，注重刀工，口味平和，善用炖、焖。</p>
+            <a href="https://baike.baidu.com/item/苏菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <div class="cuisine-node" data-index="12" style="margin-top: -20px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1551504739-5d1c392c994a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">闽菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">闽菜</h3>
+            <p class="cuisine-desc">福建菜系，以烹制山珍海味著称，口味清鲜。</p>
+            <a href="https://baike.baidu.com/item/闽菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <div class="cuisine-node" data-index="13" style="margin-top: 15px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">浙菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">浙菜</h3>
+            <p class="cuisine-desc">浙江菜系，菜式小巧玲珑，清俊逸秀，鲜美滑嫩。</p>
+            <a href="https://baike.baidu.com/item/浙菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <div class="cuisine-node" data-index="14" style="margin-top: -25px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">湘菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">湘菜</h3>
+            <p class="cuisine-desc">湖南菜系，注重香辣、酸辣，口味浓郁。</p>
+            <a href="https://baike.baidu.com/item/湘菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+
+        <div class="cuisine-node" data-index="15" style="margin-top: 5px;">
+          <div class="cuisine-image"
+            style="background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+          </div>
+          <div class="cuisine-title">徽菜</div>
+          <div class="cuisine-info">
+            <h3 class="cuisine-name">徽菜</h3>
+            <p class="cuisine-desc">安徽菜系，擅长烧、炖，讲究火功，口味咸鲜。</p>
+            <a href="https://baike.baidu.com/item/徽菜" class="cuisine-link" target="_blank">了解更多</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="instruction">提示：您可以拖动整个地图区域来左右滑动浏览所有菜系</p>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const timelineContainer = document.getElementById('timelineContainer');
+      const timeline = document.getElementById('timeline');
+      const cuisineNodes = document.querySelectorAll('.cuisine-node');
+
+      let isDragging = false;
+      let startPosition = 0;
+      let currentTranslate = 0;
+      let prevTranslate = 0;
+      let animationID;
+      let autoScrollID;
+      let isAutoScrolling = true;
+
+      // 自动滚动速度（像素/秒）
+      const scrollSpeed = 60;
+
+      // 每个卡片的宽度（包括margin）
+      const cardWidth = 200 + 80; // 200px宽度 + 80px左右margin
+
+      // 设置时间轴位置
+      function setSliderPosition() {
+        timeline.style.transform = `translateX(${currentTranslate}px)`;
+      }
+
+      // 自动滚动函数
+      function autoScroll() {
+        if (!isAutoScrolling || isDragging) return;
+
+        currentTranslate -= scrollSpeed / 60; // 每帧移动的距离
+
+        // 检查是否滚动到了重复节点区域
+        const timelineWidth = timeline.scrollWidth;
+        const containerWidth = timelineContainer.clientWidth;
+
+        // 当滚动到重复节点区域时，无缝跳转回起始位置
+        if (currentTranslate <= -timelineWidth / 2) {
+          currentTranslate += timelineWidth / 2;
+          setSliderPosition();
+        } else {
+          setSliderPosition();
+        }
+
+        autoScrollID = requestAnimationFrame(autoScroll);
+      }
+
+      // 开始自动滚动
+      function startAutoScroll() {
+        if (!isAutoScrolling) {
+          isAutoScrolling = true;
+          autoScroll();
+        }
+      }
+
+      // 停止自动滚动
+      function stopAutoScroll() {
+        isAutoScrolling = false;
+        if (autoScrollID) {
+          cancelAnimationFrame(autoScrollID);
+        }
+      }
+
+      // 触摸/鼠标事件处理
+      function startDrag(e) {
+        isDragging = true;
+        startPosition = getPositionX(e);
+        timeline.style.transition = 'none';
+        stopAutoScroll();
+      }
+
+      function drag(e) {
+        if (isDragging) {
+          const currentPosition = getPositionX(e);
+          currentTranslate = prevTranslate + currentPosition - startPosition;
+          setSliderPosition();
+        }
+      }
+
+      function endDrag() {
+        isDragging = false;
+
+        const movedBy = currentTranslate - prevTranslate;
+
+        // 如果移动距离很小，则视为点击
+        if (Math.abs(movedBy) < 5) {
+          startAutoScroll();
+          return;
+        }
+
+        // 实现无限循环拖动的边界处理
+        const timelineWidth = timeline.scrollWidth;
+
+        // 当拖动到重复节点区域时，无缝跳转
+        if (currentTranslate <= -timelineWidth / 2) {
+          currentTranslate += timelineWidth / 2;
+        } else if (currentTranslate > 0) {
+          currentTranslate -= timelineWidth / 2;
+        }
+
+        prevTranslate = currentTranslate;
+        timeline.style.transition = 'transform 0.3s ease-out';
+        setSliderPosition();
+
+        // 延迟后重新开始自动滚动
+        setTimeout(startAutoScroll, 3000);
+      }
+
+      function getPositionX(e) {
+        return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+      }
+
+      // 添加事件监听器
+      timelineContainer.addEventListener('mousedown', startDrag);
+      timelineContainer.addEventListener('touchstart', startDrag);
+
+      timelineContainer.addEventListener('mousemove', drag);
+      timelineContainer.addEventListener('touchmove', drag);
+
+      timelineContainer.addEventListener('mouseup', endDrag);
+      timelineContainer.addEventListener('touchend', endDrag);
+
+      timelineContainer.addEventListener('mouseleave', endDrag);
+
+      // 点击节点跳转
+      timeline.addEventListener('click', function (e) {
+        // 如果正在拖动，则不跳转
+        if (isDragging) return;
+
+        const node = e.target.closest('.cuisine-node');
+        if (node) {
+          const link = node.querySelector('.cuisine-link');
+          if (link) {
+            window.open(link.href, '_blank');
+          }
+        }
+      });
+
+      // 开始自动滚动
+      startAutoScroll();
+    });
+  </script>
+</body>
+
+</html>

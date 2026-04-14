@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/web/">
+  <title>中国八大菜系 - 闽菜</title>
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1280px;
+      /* 保持最大宽度限制 */
+      margin: 0 auto;
+      /* 关键：左右自动外边距实现居中 */
+      background: #FFF;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+
+    /* 横幅样式 */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .banner-text h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .banner-text p {
+      font-size: 18px;
+    }
+
+    /* 内容区域样式 */
+    .content {
+      padding: 30px;
+    }
+
+    .content h2 {
+      color: #d14334;
+      font-size: 24px;
+      margin-bottom: 10px;
+      border-left: 4px solid #d14334;
+      padding-left: 10px;
+    }
+
+    .content h3 {
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: normal;
+      text-align: justify;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #eee;
+      margin: 20px 0;
+    }
+
+    .clearit {
+      clear: both;
+    }
+
+    /* 图片样式 */
+    .intro-img {
+      margin: 10px 20px 20px 0;
+      max-width: 35%;
+      height: auto;
+      float: left;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 菜品展示样式 */
+    .dish-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .dish-card {
+      width: 48%;
+      margin-bottom: 30px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .dish-info {
+      padding: 15px;
+    }
+
+    .dish-info h3 {
+      color: #d14334;
+      margin-top: 0;
+      font-size: 18px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    /* 特色展示样式 */
+    .features {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      width: 32%;
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .feature-card h3 {
+      color: #d14334;
+      margin: 15px 0;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: #d14334;
+    }
+
+    /* 分支菜系样式 */
+    .branch-cuisine {
+      margin-top: 40px;
+    }
+
+    .branch-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .branch-card {
+      width: 23%;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .branch-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* 烹饪技巧样式 */
+    .techniques {
+      margin-top: 40px;
+    }
+
+    .technique-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .technique-item {
+      width: 48%;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .technique-item h4 {
+      color: #d14334;
+      margin-bottom: 10px;
+    }
+
+    /* 特色调味品样式 */
+    .seasonings {
+      margin-top: 40px;
+    }
+
+    .seasoning-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .seasoning-item {
+      width: 23%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .seasoning-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* 页脚样式 */
+    .foot {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 14px;
+      background: #f9f9f9;
+    }
+
+    .foot a {
+      color: #d14334;
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      text-decoration: underline;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+
+
+      .banner {
+        height: 250px;
+      }
+
+      .banner-text {
+        left: 20px;
+        bottom: 15px;
+      }
+
+      .banner-text h1 {
+        font-size: 24px;
+      }
+
+      .banner-text p {
+        font-size: 14px;
+      }
+
+      .intro-img {
+        max-width: 100%;
+        float: none;
+        margin: 0 0 20px 0;
+      }
+
+      .dish-card {
+        width: 100%;
+      }
+
+      .features {
+        flex-direction: column;
+      }
+
+      .feature-card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .branch-card,
+      .seasoning-item {
+        width: 48%;
+      }
+
+      .technique-item {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .branch-card,
+      .seasoning-item {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <div class="nav">
+      <img src="images/logo.jpg" alt="中国八大菜系logo">
+      <ul>
+        <li><a href="lucai.html">鲁菜</a></li>
+        <li><a href="chuancai.html">川菜</a></li>
+        <li><a href="yuecai.html">粤菜</a></li>
+        <li><a href="sucai.html">苏菜</a></li>
+        <li><a href="zhecai.html">浙菜</a></li>
+        <li><a href="huicai.html">徽菜</a></li>
+        <li><a href="mincai.html" class="current">闽菜</a></li>
+        <li><a href="xiangcai.html">湘菜</a></li>
+        <li><a href="gongyi.html">制作工艺</a></li>
+        <li><a href="lishi.html">烹饪历史</a></li>
+        <li><a href="yinsu.html">形成因素</a></li>
+        <li><a href="jianjie.html">菜系简介</a></li>
+        <li><a href="index.html">首页</a></li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      <img src="images/mincai1.jpg" alt="闽菜横幅">
+      <div class="banner-text">
+        <h1>闽菜 - 鲜香清淡，汤菜见长</h1>
+        <p>中国八大菜系之一，以烹制山珍海味著称，讲究调汤，口味清淡</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>--闽菜介绍--[FUJIAN CUISINE]</h2>
+      <hr>
+      <img src="images/mincai2.jpg" class="intro-img" alt="闽菜介绍图">
+
+      <h3>
+        闽菜，又称福建菜，作为中国八大菜系之一，发源于素有"八山一水一分田"之称的福建省。闽菜以其鲜香清淡、汤菜见长的独特风格而享誉中外，在烹饪技艺上特别擅长烹制各类山珍海味，讲究调汤技艺，口味清淡偏重甜酸，尤其注重刀工的精湛和火候的精准掌控，形成了独具特色的烹饪体系。
+<br><br/>
+
+
+
+闽菜在选料上极为精细，刀工严谨考究，对火候的把控更是精益求精。其最显著的特点是注重调汤技艺，素有"一汤十变"之美誉。在口味上以清淡为主，偏于甜酸，在烹饪过程中特别注重保持食材的原汁原味。闽菜厨师善于运用红糟、虾油、沙茶酱等特色调味品，这些独特的调味料与当地新鲜食材的完美结合，形成了闽菜独具一格的风味特色，其中尤以"醉糟"技法的运用最为精妙。
+<br><br/>
+
+
+
+闽菜体系主要由福州菜、闽南菜、闽西菜三大地方风味构成。福州菜作为闽菜的主流，以其清鲜、淡爽、偏于甜酸的特色而著称，特别讲究汤品的烹制；闽南菜以厦门菜为代表，具有鲜醇、香嫩、清淡的特色，擅长使用沙茶酱、花生酱等调味；闽西菜则偏咸、辣，以烹制山珍野味见长，带有浓厚的山区饮食特色。这三大风味各具特色，相得益彰，共同构成了闽菜丰富多彩的饮食文化版图。
+<br><br/>
+
+
+
+闽菜的形成和发展与福建独特的地理环境和深厚的历史文化底蕴密不可分。福建地处中国东南沿海，境内山岭耸立，海岸线绵长，这种"靠山吃山，靠海吃海"的地理环境为闽菜提供了极其丰富的山海食材。在历史上，闽菜既继承了中原饮食文化的精髓，又吸收了海外饮食文化的特色，特别是通过海上丝绸之路，与东南亚等地的饮食文化相互交融，形成了独具特色的烹饪风格。值得一提的是，闽菜中的佛跳墙、荔枝肉、鸡汤汆海蚌等经典名菜，不仅体现了闽菜烹饪技艺的高超，更蕴含着丰富的文化内涵，成为福建饮食文化的重要代表。
+      </h3>
+      <div class="clearit"></div>
+
+      <h2>--经典菜品--[CLASSIC DISHES]</h2>
+      <hr>
+
+      <div class="dish-container">
+        <div class="dish-card">
+          <img src="images/fotiaoqiang.jpg" alt="佛跳墙">
+          <div class="dish-info">
+            <h3>佛跳墙</h3>
+            <p>闽菜首席名品，选用鲍鱼、海参、鱼翅、干贝等十八种名贵原料，配以多种辅料，置于绍兴酒坛中用文火慢炖而成。味道醇厚，营养丰富，素有"坛启荤香飘四邻，佛闻弃禅跳墙来"的美誉。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/lizhirou.jpg" alt="荔枝肉">
+          <div class="dish-info">
+            <h3>荔枝肉</h3>
+            <p>福州传统名菜，因原料中有白色的荸荠和切成十字花刀的猪肉，烹调后外形似荔枝而得名。味道酸甜可口，是闽菜中酸甜类菜系的代表。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/jitangcuanhaibang.jpg" alt="鸡汤汆海蚌">
+          <div class="dish-info">
+            <h3>鸡汤汆海蚌</h3>
+            <p>闽菜汤菜代表作，选用优质海蚌，配以老母鸡熬制的高汤，采用"汆"的烹饪技法制作而成。汤清味醇，海蚌鲜嫩，体现了闽菜注重汤菜的特点。</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="images/danzaoxiangluopian.jpg" alt="淡糟香螺片">
+          <div class="dish-info">
+            <h3>淡糟香螺片</h3>
+            <p>福州传统名菜，选用优质香螺，配以红糟等调料烹制而成。螺片脆嫩，糟香扑鼻，是闽菜中运用红糟调味的典范。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>--闽菜特色--[CUISINE FEATURES]</h2>
+      <hr>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🍲</div>
+          <h3>汤菜见长</h3>
+          <p>闽菜注重汤菜制作，讲究"一汤十变"，汤是闽菜的精髓，有"无汤不行"之说，汤菜在闽菜中占有重要地位。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🦐</div>
+          <h3>擅烹海鲜</h3>
+          <p>闽菜擅长烹制各种海鲜，讲究原料鲜活，刀工精细，注重保持海鲜的原汁原味，口味清淡鲜美。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔪</div>
+          <h3>刀工精细</h3>
+          <p>闽菜刀工严谨，讲究"片薄如纸，切丝如发"，尤其擅长花刀技法，使食材易于入味且形态美观。</p>
+        </div>
+      </div>
+
+      <div class="branch-cuisine">
+        <h2>--闽菜分支--[BRANCHES OF FUJIAN CUISINE]</h2>
+        <hr>
+
+        <div class="branch-container">
+          <div class="branch-card">
+            <img src="images/fuzhoucai.jpg" alt="福州菜">
+            <h3>福州菜</h3>
+            <p>以福州为中心，清鲜淡爽，偏于甜酸，是闽菜的主流</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/minnancai.jpg" alt="闽南菜">
+            <h3>闽南菜</h3>
+            <p>以厦门为中心，鲜醇香嫩，清淡爽口，擅烹海鲜</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/minxicai.jpg" alt="闽西菜">
+            <h3>闽西菜</h3>
+            <p>以长汀为中心，偏咸辣，擅烹山珍野味，具有山区特色</p>
+          </div>
+
+          <div class="branch-card">
+            <img src="images/puxiancai.jpg" alt="莆仙菜">
+            <h3>莆仙菜</h3>
+            <p>以莆田为中心，口味清淡，以烹制海鲜和山珍见长</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="seasonings">
+        <h2>--特色调味品--[SPECIAL SEASONINGS]</h2>
+        <hr>
+
+        <div class="seasoning-list">
+          <div class="seasoning-item">
+            <img src="images/hongzao.jpg" alt="红糟">
+            <h4>红糟</h4>
+            <p>闽菜特色调味品，由糯米和红曲发酵而成，色泽红亮，香气独特</p>
+          </div>
+
+          <div class="seasoning-item">
+            <img src="images/xiayou.jpg" alt="虾油">
+            <h4>虾油</h4>
+            <p>福州特产调味品，由小虾发酵制成，味道鲜美，是闽菜重要调味料</p>
+          </div>
+
+          <div class="seasoning-item">
+            <img src="images/shachajiang.jpg" alt="沙茶酱">
+            <h4>沙茶酱</h4>
+            <p>闽南特色调味品，由虾米、鱼干、花生等原料制成，味道香醇</p>
+          </div>
+
+          <div class="seasoning-item">
+            <img src="images/fujianlaojiu.jpg" alt="福建老酒">
+            <h4>福建老酒</h4>
+            <p>福建特产黄酒，香气浓郁，是闽菜烹饪中常用的调味品</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="techniques">
+        <h2>--烹饪技巧--[COOKING TECHNIQUES]</h2>
+        <hr>
+
+        <div class="technique-list">
+          <div class="technique-item">
+            <h4>汆</h4>
+            <p>闽菜中常用的烹饪技法，将原料放入沸水中快速烫熟，保持食材的鲜嫩和原味。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>炖</h4>
+            <p>闽菜擅长炖制技法，尤其擅长使用酒坛炖制，如佛跳墙，使各种食材的味道充分融合。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>炒</h4>
+            <p>闽菜中的炒制技法讲究火候，要求快速翻炒，保持食材的鲜嫩和营养。</p>
+          </div>
+
+          <div class="technique-item">
+            <h4>蒸</h4>
+            <p>闽菜中的蒸制技法能最大程度保留海鲜等食材的原汁原味，尤其适合保持食材的鲜美。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr style="margin: 0 30px; border-color: #f0f0f0;">
+
+    <div class="foot">
+      <h3>
+        <a href="#">关于我们</a> |
+        <a href="#">美食餐厅</a> |
+        <a href="#">美食攻略</a> |
+        <a href="#">团美食</a>
+        <br>
+        重庆师范大学 计算机信息与科学学院
+      </h3>
+    </div>
+  </div>
+</body>
+
+</html>
